@@ -1,38 +1,35 @@
-import React from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { ThemeProvider } from './context/ThemeContext';
-import Background from './components/Background';
-import Navbar from './components/Navbar';
-import Home from './pages/Home';
-import About from './pages/About';
-import Projects from './pages/Projects';
-import Skills from './pages/Skills';
-import Experience from './pages/Experience';
-import Contact from './pages/Contact';
-import Footer from './components/Footer';
+import Nav from './components/Nav';
+import Hero from './components/Hero';
+import Work from './components/Work';
+import TrainingLog from './components/TrainingLog';
+import Research from './components/Research';
+import Stack from './components/Stack';
+import Contact from './components/Contact';
+import { useRevealAll } from './hooks';
 
-function App() {
+export default function App() {
+  useRevealAll();
   return (
-    <ThemeProvider>
-      <BrowserRouter>
-        <div className="min-h-screen bg-white/80 dark:bg-gray-900/80 transition-colors duration-200 backdrop-blur-sm">
-          <Background />
-          <Navbar />
-          <main className="container mx-auto px-4 py-8">
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/about" element={<About />} />
-              <Route path="/projects" element={<Projects />} />
-              <Route path="/skills" element={<Skills />} />
-              <Route path="/experience" element={<Experience />} />
-              <Route path="/contact" element={<Contact />} />
-            </Routes>
-          </main>
-          <Footer />
-        </div>
-      </BrowserRouter>
-    </ThemeProvider>
+    <>
+      <a
+        href="#work"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
+      >
+        Skip to projects
+      </a>
+      <Nav />
+      <main>
+        <Hero />
+        <Work />
+        <TrainingLog />
+        <Research />
+        <Stack />
+        <Contact />
+      </main>
+      <footer className="page flex flex-col gap-2 py-8 font-mono text-[12px] text-graphite sm:flex-row sm:items-center sm:justify-between">
+        <span>© {new Date().getFullYear()} Muhammad Muneeb · Karachi</span>
+        <span>Built with React, TypeScript &amp; Tailwind · no templates were harmed</span>
+      </footer>
+    </>
   );
 }
-
-export default App;
