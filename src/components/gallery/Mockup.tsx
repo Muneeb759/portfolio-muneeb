@@ -87,7 +87,7 @@ function Invoice() {
           <span>Total (PKR)</span>
           <span>241,900</span>
         </div>
-        <div className="mt-4 flex items-center gap-2 rounded bg-[#16a34a]/10 px-2 py-1.5 text-[#15803d]">
+        <div className="mt-4 flex items-center gap-2 rounded bg-[#16a34a]/10 px-2 py-1.5 text-[#166534]">
           <span aria-hidden>✓</span> Reported to FBR · IRN issued
         </div>
         <p className="mt-3 text-[9.5px] text-coal/40">Illustration with made-up figures.</p>
@@ -111,7 +111,7 @@ function Papers() {
           <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-coal/60">{p.venue}</p>
           <p className="mt-2 text-[15px] font-bold leading-snug">{p.title}</p>
           <p className="mt-2 text-[12px] text-coal/60">Serena Khan, Muhammad Muneeb</p>
-          <span className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#16a34a]/10 px-2.5 py-1 text-[11px] font-semibold text-[#15803d]">✓ Accepted 2026</span>
+          <span className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#16a34a]/10 px-2.5 py-1 text-[11px] font-semibold text-[#166534]">✓ Accepted 2026</span>
         </article>
       ))}
     </div>
