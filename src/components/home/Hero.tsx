@@ -11,8 +11,7 @@ const FLIP_MS = 2600;
 
 /**
  * Light hero. A notepad on the right flips through roles: the old line slides
- * down and out, the new one slides down into place, and the photo crossfades
- * to a different crop at the same moment.
+ * down and out while the new one slides down into place. The photo stays put.
  */
 export default function Hero() {
   const { openHire } = useTransition();
@@ -100,7 +99,7 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* notepad: ruled paper, spiral on top, role line flips, photo crossfades */}
+        {/* notepad: ruled paper, spiral on top, photo, and the role line that flips */}
         <div ref={pad} className="enter is-in mx-auto w-full max-w-[440px]" style={{ animationDelay: '200ms' }}>
           <div className="relative rotate-[1.5deg] rounded-[6px] bg-[#fbfaf6] px-7 pb-7 pt-10 shadow-[0_30px_60px_-25px_rgba(0,0,0,0.35),0_2px_6px_rgba(0,0,0,0.08)]">
             {/* spiral rings */}
@@ -113,22 +112,15 @@ export default function Hero() {
             <span className="absolute bottom-0 left-12 top-0 w-px bg-[#e8a0a0]" aria-hidden />
 
             <div className="relative aspect-[4/3] overflow-hidden rounded-[4px] bg-[#e7e2d8]">
-              {roles.map((r, k) => (
-                <Image
-                  key={r.text}
-                  src={portrait}
-                  alt={k === 0 ? `Photo of ${profile.name}` : ''}
-                  fill
-                  priority={k === 0}
-                  sizes="(min-width: 1024px) 400px, 90vw"
-                  className="object-cover transition-[opacity,transform] duration-700 ease-out"
-                  style={{
-                    objectPosition: r.photo.pos,
-                    transform: `scale(${r.photo.zoom})`,
-                    opacity: k === i ? 1 : 0,
-                  }}
-                />
-              ))}
+              <Image
+                src={portrait}
+                alt={`Photo of ${profile.name}`}
+                fill
+                priority
+                sizes="(min-width: 1024px) 400px, 90vw"
+                className="object-cover"
+                style={{ objectPosition: '50% 20%' }}
+              />
             </div>
 
             <div
@@ -139,11 +131,11 @@ export default function Hero() {
               <p className="relative h-12 overflow-hidden text-[clamp(1.35rem,3.6vw,1.85rem)] font-sans font-bold leading-[3rem] text-coal" aria-live="polite">
                 {prev !== null && prev !== i && (
                   <span key={`out-${prev}-${i}`} className="absolute inset-0" style={{ animation: 'slideDown 450ms cubic-bezier(.7,0,.3,1) forwards' }} aria-hidden>
-                    {roles[prev].text}
+                    {roles[prev]}
                   </span>
                 )}
                 <span key={`in-${i}`} className="absolute inset-0" style={prev !== null ? { animation: 'slideUp 450ms cubic-bezier(.7,0,.3,1) both' } : undefined}>
-                  {roles[i].text}
+                  {roles[i]}
                 </span>
               </p>
               <p className="leading-8">

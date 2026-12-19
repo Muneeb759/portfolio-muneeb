@@ -5,6 +5,7 @@ import { useRef, useState, type MouseEvent } from 'react';
 import { doors, galleries, type DoorKey } from '@/lib/data';
 import { prefersReducedMotion } from '@/lib/hooks';
 import { TLink, useTransition } from '@/lib/transition';
+import DoorArt from '../DoorArt';
 import MaskText, { Enter } from '../MaskText';
 
 type Rect = { t: number; r: number; b: number; l: number };
@@ -20,42 +21,16 @@ function Door({ k, opening, onEnter }: { k: (typeof doors)[number]; opening: boo
       className="group block rounded-[10px] focus-visible:outline-offset-8"
       aria-label={`${k.title}: ${count} projects`}
     >
-      {/* frame */}
-      <div className="rounded-t-[10px] bg-gradient-to-b from-[#3a332b] to-[#221e1a] p-[10px] pb-0 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.9)]">
-        {/* room behind the door */}
-        <div
-          ref={room}
-          className="relative aspect-[1/1.9] overflow-hidden rounded-t-[4px] bg-black [perspective:1400px]"
-          style={{ backgroundImage: `radial-gradient(ellipse 90% 55% at 50% 100%, ${k.color} 0%, #000 75%)` }}
-        >
-          {/* leaf */}
-          <div
-            className={`absolute inset-0 origin-left rounded-t-[3px] transition-transform [transform-style:preserve-3d] ${
-              opening
-                ? 'duration-[500ms] ease-[cubic-bezier(.5,0,.3,1)] [transform:rotateY(-105deg)]'
-                : 'duration-[600ms] ease-[cubic-bezier(.2,.8,.2,1)] group-hover:[transform:rotateY(-28deg)] group-focus-visible:[transform:rotateY(-28deg)]'
-            }`}
-            style={{
-              background: `linear-gradient(100deg, ${k.color} 0%, ${k.color} 70%, rgba(0,0,0,0.25) 100%), ${k.color}`,
-              boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.05), inset -14px 0 30px rgba(0,0,0,0.25)',
-            }}
-          >
-            {/* raised panels */}
-            <span className="absolute inset-x-[14%] top-[7%] h-[30%] rounded-[3px] border border-black/30 shadow-[inset_0_0_0_6px_rgba(255,255,255,0.03),inset_0_10px_20px_rgba(0,0,0,0.25)]" />
-            <span className="absolute inset-x-[14%] bottom-[6%] top-[55%] rounded-[3px] border border-black/30 shadow-[inset_0_0_0_6px_rgba(255,255,255,0.03),inset_0_10px_20px_rgba(0,0,0,0.25)]" />
-            {/* brass nameplate */}
-            <span className="absolute left-1/2 top-[44%] flex w-[78%] -translate-x-1/2 -translate-y-1/2 items-center justify-between gap-1 rounded-[3px] bg-gradient-to-b from-[#e2c891] via-[#c9a96e] to-[#9c7c45] px-1.5 py-2 shadow-[0_2px_4px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.5)]">
-              <span className="h-1 w-1 shrink-0 rounded-full bg-[#6d5530]" />
-              <span className="text-center text-[clamp(8px,0.85vw,11px)] font-bold uppercase leading-tight tracking-[0.12em] text-[#2b2113]">{k.plate}</span>
-              <span className="h-1 w-1 shrink-0 rounded-full bg-[#6d5530]" />
-            </span>
-            {/* knob */}
-            <span className="absolute right-[8%] top-[52%] h-[14px] w-[14px] rounded-full bg-[radial-gradient(circle_at_35%_35%,#f3e0b0,#c9a96e_45%,#7a5f33)] shadow-[0_2px_4px_rgba(0,0,0,0.6)]" />
-          </div>
-        </div>
-      </div>
-      {/* threshold */}
-      <div className="h-2 rounded-b-[4px] bg-[#2a2520]" />
+      <DoorArt
+        color={k.color}
+        plate={k.plate}
+        roomRef={room}
+        leafClassName={`transition-transform ${
+          opening
+            ? 'duration-[500ms] ease-[cubic-bezier(.5,0,.3,1)] [transform:rotateY(-105deg)]'
+            : 'duration-[600ms] ease-[cubic-bezier(.2,.8,.2,1)] group-hover:[transform:rotateY(-28deg)] group-focus-visible:[transform:rotateY(-28deg)]'
+        }`}
+      />
       <div className="mt-4 flex items-baseline justify-between gap-3">
         <span className="text-[1.05rem] font-semibold">{k.title}</span>
         <span className="text-[13px] text-white/55 transition-colors group-hover:text-white">

@@ -17,14 +17,8 @@ export const profile = {
   city: 'Karachi',
 };
 
-/** Hero notepad: one line per flip, each with a crop of the portrait. */
-export const roles = [
-  { text: 'Software Developer', photo: { pos: '50% 20%', zoom: 1 } },
-  { text: 'ML Engineer', photo: { pos: '52% 12%', zoom: 1.18 } },
-  { text: 'SaaS Builder', photo: { pos: '46% 24%', zoom: 1.08 } },
-  { text: 'Computer Vision Dev', photo: { pos: '55% 16%', zoom: 1.28 } },
-  { text: 'Published Researcher', photo: { pos: '50% 30%', zoom: 1.04 } },
-];
+/** Hero notepad: one line per flip. The photo stays the same. */
+export const roles = ['Software Developer', 'ML Engineer', 'SaaS Builder', 'Computer Vision Dev', 'Published Researcher'];
 
 export const portrait = '/img/muneeb.webp';
 

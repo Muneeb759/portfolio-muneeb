@@ -77,47 +77,51 @@ function Pinned() {
 
   const s = story[active];
   return (
-    <section ref={section} className="relative h-[100svh] overflow-hidden" aria-label="Timeline">
-      <div className="grid h-full grid-cols-[1fr_1fr]">
-        {/* left: the year, on a background that cools from warm brown to deep blue */}
-        <div className="relative flex items-center justify-center" style={{ backgroundColor: mix(progress) }}>
-          <Year year={s.year} />
-          <p className="tag absolute bottom-10 left-10 text-white/55">Scroll to go back in time</p>
-        </div>
-
-        {/* right: the line, the dot, and the story */}
-        <div className="relative flex items-center bg-coal">
-          <div className="absolute bottom-[14%] left-10 top-[14%] w-px bg-white/15" aria-hidden>
-            {story.map((_, i) => (
-              <span
-                key={i}
-                className={`absolute left-1/2 h-2 w-2 -translate-x-1/2 rounded-full transition-colors duration-300 ${i <= active ? 'bg-white/70' : 'bg-white/20'}`}
-                style={{ top: `${(i / (story.length - 1)) * 100}%` }}
-              />
-            ))}
-            <span
-              className="absolute left-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-live shadow-[0_0_0_6px_rgba(74,222,128,0.15),0_0_24px_rgba(74,222,128,0.6)]"
-              style={{ top: `${progress * 100}%` }}
-            />
+    // GSAP moves the pinned section into a spacer element. This plain wrapper keeps
+    // React's parent node the same, so unmounting (leaving the page) cannot crash.
+    <div>
+      <section ref={section} className="relative h-[100svh] overflow-hidden" aria-label="Timeline">
+        <div className="grid h-full grid-cols-[1fr_1fr]">
+          {/* left: the year, on a background that cools from warm brown to deep blue */}
+          <div className="relative flex items-center justify-center" style={{ backgroundColor: mix(progress) }}>
+            <Year year={s.year} />
+            <p className="tag absolute bottom-10 left-10 text-white/55">Scroll to go back in time</p>
           </div>
-          <div className="pl-24 pr-12" aria-live="polite">
-            <div key={active} style={{ animation: 'enter-up 450ms ease-out both' }}>
-              <p className="tag text-brass">{s.range}</p>
-              <h2 className="mt-4 max-w-[30rem] text-[clamp(2rem,3.4vw,3rem)] font-extrabold leading-[1.05] tracking-[-0.03em]">{s.title}</h2>
-              <p className="mt-3 text-[15px] text-white/55">{s.place}</p>
-              <ul className="mt-6 space-y-2 text-[1.02rem] text-white/75">
-                {s.points.map((p) => (
-                  <li key={p}>{p}</li>
-                ))}
-              </ul>
-              <p className="mt-10 font-mono text-[12px] text-white/55">
-                {String(active + 1).padStart(2, '0')} / {String(story.length).padStart(2, '0')}
-              </p>
+
+          {/* right: the line, the dot, and the story */}
+          <div className="relative flex items-center bg-coal">
+            <div className="absolute bottom-[14%] left-10 top-[14%] w-px bg-white/15" aria-hidden>
+              {story.map((_, i) => (
+                <span
+                  key={i}
+                  className={`absolute left-1/2 h-2 w-2 -translate-x-1/2 rounded-full transition-colors duration-300 ${i <= active ? 'bg-white/70' : 'bg-white/20'}`}
+                  style={{ top: `${(i / (story.length - 1)) * 100}%` }}
+                />
+              ))}
+              <span
+                className="absolute left-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-live shadow-[0_0_0_6px_rgba(74,222,128,0.15),0_0_24px_rgba(74,222,128,0.6)]"
+                style={{ top: `${progress * 100}%` }}
+              />
+            </div>
+            <div className="pl-24 pr-12" aria-live="polite">
+              <div key={active} style={{ animation: 'enter-up 450ms ease-out both' }}>
+                <p className="tag text-brass">{s.range}</p>
+                <h2 className="mt-4 max-w-[30rem] text-[clamp(2rem,3.4vw,3rem)] font-extrabold leading-[1.05] tracking-[-0.03em]">{s.title}</h2>
+                <p className="mt-3 text-[15px] text-white/55">{s.place}</p>
+                <ul className="mt-6 space-y-2 text-[1.02rem] text-white/75">
+                  {s.points.map((p) => (
+                    <li key={p}>{p}</li>
+                  ))}
+                </ul>
+                <p className="mt-10 font-mono text-[12px] text-white/55">
+                  {String(active + 1).padStart(2, '0')} / {String(story.length).padStart(2, '0')}
+                </p>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }
 
