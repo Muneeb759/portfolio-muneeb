@@ -3,8 +3,24 @@
 @tailwind utilities;
 
 @layer base {
-  /* Colours for the live project demos (dark, as they sit on dark cards). "R G B" values. */
+  /* Theme colours as "R G B" so Tailwind opacity modifiers work. Light is the default; .dark switches. */
   :root {
+    --canvas: 240 237 232;
+    --fg: 17 17 17;
+    --surface: 250 248 244;
+    --muted: 88 84 78;
+    --subtle: 107 103 96;
+    --accent: 139 94 60;
+    --success: 21 128 61;
+    --danger: 180 65 25;
+    --hall-wall: 233 228 219;
+    --hall-floor: 214 205 191;
+    --story-a: 239 228 214;
+    --story-b: 220 229 239;
+    --glow: 0.3;
+    color-scheme: light;
+
+    /* Colours for the live project demos. They sit in dark browser frames in both themes. */
     --paper: 17 17 17;
     --sheet: 26 26 26;
     --ink: 237 233 224;
@@ -14,6 +30,21 @@
     --signal: 255 138 91;
     --ok: 74 222 128;
     --on-accent: 17 17 17;
+  }
+  .dark {
+    --canvas: 17 17 17;
+    --fg: 255 255 255;
+    --surface: 26 26 26;
+    --muted: 163 163 163;
+    --subtle: 140 140 140;
+    --accent: 201 169 110;
+    --success: 74 222 128;
+    --danger: 255 156 117;
+    --hall-wall: 13 12 11;
+    --hall-floor: 23 20 15;
+    --story-a: 26 15 10;
+    --story-b: 10 15 26;
+    --glow: 1;
     color-scheme: dark;
   }
   html {
@@ -21,7 +52,7 @@
     scroll-padding-top: 88px;
   }
   body {
-    @apply bg-coal font-sans text-white antialiased;
+    @apply bg-canvas font-sans text-fg antialiased;
     font-size: 1rem;
     line-height: 1.6;
   }
@@ -30,9 +61,19 @@
     color: #111;
   }
   :focus-visible {
-    outline: 2px solid #c9a96e;
+    outline: 2px solid rgb(var(--accent));
     outline-offset: 3px;
     border-radius: 6px;
+  }
+  /* while the theme switches, colours ease across (things marked keep-motion keep their own transitions) */
+  .theme-anim *:not(.keep-motion, .keep-motion *),
+  .theme-anim *:not(.keep-motion, .keep-motion *)::before,
+  .theme-anim *:not(.keep-motion, .keep-motion *)::after {
+    transition:
+      background-color 0.5s ease,
+      color 0.5s ease,
+      border-color 0.5s ease,
+      fill 0.5s ease !important;
   }
 }
 
@@ -67,7 +108,14 @@
     @apply font-mono text-[11px] uppercase tracking-[0.14em] text-graphite;
   }
   .chip {
-    @apply inline-flex items-center rounded-full border border-white/10 bg-white/[0.08] px-3 py-1 text-[0.75rem] text-white/85;
+    @apply inline-flex items-center rounded-full border border-fg/10 bg-fg/[0.06] px-3 py-1 text-[0.75rem] text-fg/85;
+  }
+  /* buttons that follow the theme: solid = text colour as background, outline = border only */
+  .btn-solid {
+    @apply inline-flex items-center gap-3 rounded-full bg-fg py-3 pl-7 pr-3 text-[15px] font-medium text-canvas transition-[background-color,transform] duration-300 ease-out hover:scale-[1.03] hover:bg-fg/80;
+  }
+  .btn-outline {
+    @apply inline-flex items-center rounded-full border border-fg/40 px-7 py-3 text-[15px] font-medium text-fg transition-colors duration-300 ease-out hover:bg-fg/[0.06];
   }
   .sheet {
     @apply rounded-[22px] border border-rule bg-sheet;
@@ -176,7 +224,7 @@
   inset: 0;
   margin: auto;
   border-radius: 50%;
-  border: 1px solid rgba(201, 169, 110, 0.15);
+  border: 1px solid rgb(var(--accent) / 0.22);
   animation: sonarPulse 4s ease-out infinite;
   opacity: 0;
 }
@@ -216,6 +264,21 @@
 .sway {
   transform-origin: 50% -20px;
   animation: sway 5s ease-in-out infinite;
+}
+
+/* ---------- door details: slide in from beside the hovered door ---------- */
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--from, -14px));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.panel-in {
+  animation: panel-in 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 /* ---------- reduced motion: show everything, stop anything that loops ---------- */

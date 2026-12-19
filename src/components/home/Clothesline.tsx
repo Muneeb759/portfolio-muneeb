@@ -4,9 +4,10 @@ import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { snapshots } from '@/lib/data';
 import { prefersReducedMotion, useMedia } from '@/lib/hooks';
+import { useTheme } from '@/lib/theme';
 import MaskText from '../MaskText';
 
-const cards = snapshots.flatMap((s) => s.images.map((src, n) => ({ src, project: s.project, bg: s.bg, n, of: s.images.length })));
+const cards = snapshots.flatMap((s) => s.images.map((src, n) => ({ src, project: s.project, bg: s.bg, bgDark: s.bgDark, n, of: s.images.length })));
 const tilt = [-2.2, 1.6, -1.2, 2.4, -1.8, 1.1, -2.6];
 
 /** A wooden peg holding the photo on the line. */
@@ -47,6 +48,7 @@ function Card({ c, i }: { c: (typeof cards)[number]; i: number }) {
  */
 export default function Clothesline() {
   const wide = useMedia('(min-width: 768px)');
+  const theme = useTheme();
   const section = useRef<HTMLElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
@@ -78,7 +80,6 @@ export default function Clothesline() {
               if (idx === last) return;
               last = idx;
               setActive(idx);
-              gsap.to(section.current, { backgroundColor: cards[idx].bg, duration: 0.6, ease: 'power2.out', overwrite: 'auto' });
             },
           },
         });
@@ -94,14 +95,20 @@ export default function Clothesline() {
     // GSAP moves the pinned section into a spacer element. This plain wrapper keeps
     // React's parent node the same, so unmounting (leaving the page) cannot crash.
     <div>
-      <section ref={section} className="relative overflow-hidden text-coal" style={{ backgroundColor: cards[0].bg }} aria-labelledby="line-title">
+      <section
+        ref={section}
+        className="relative overflow-hidden text-fg"
+        // each project has its own colour, in a light and a dark shade; CSS eases between them
+        style={{ backgroundColor: theme === 'dark' ? cards[active].bgDark : cards[active].bg, transition: 'background-color 600ms ease' }}
+        aria-labelledby="line-title"
+      >
         <div className="flex flex-col justify-center py-24 md:min-h-[100svh]">
           <div className="page flex flex-wrap items-end justify-between gap-6">
             <div>
-              <p className="tag text-coal/65">From the workbench</p>
+              <p className="tag text-muted">From the workbench</p>
               <MaskText as="h2" id="line-title" className="display mt-4 text-[clamp(2.2rem,5.5vw,4.4rem)]" lines={['Screenshots,', 'pegged up to dry.']} />
             </div>
-            <p className="max-w-[22rem] text-[15px] text-coal/60">
+            <p className="max-w-[22rem] text-[15px] text-muted">
               Real screens from the things I’ve built.{' '}
               <span className="hidden md:inline">Keep scrolling to move along the line.</span>
               <span className="md:hidden">Swipe to move along the line.</span>
@@ -129,10 +136,10 @@ export default function Clothesline() {
           </div>
 
           {wide && (
-            <div className="page mt-10 flex items-center gap-4 font-mono text-[12px] text-coal/65" aria-hidden>
+            <div className="page mt-10 flex items-center gap-4 font-mono text-[12px] text-muted" aria-hidden>
               <span className="w-28">{cards[active].project}</span>
-              <span className="relative h-[2px] flex-1 bg-coal/10">
-                <span className="absolute inset-y-0 left-0 bg-coal/50 transition-[width] duration-300" style={{ width: `${((active + 1) / cards.length) * 100}%` }} />
+              <span className="relative h-[2px] flex-1 bg-fg/10">
+                <span className="absolute inset-y-0 left-0 bg-fg/50 transition-[width] duration-300" style={{ width: `${((active + 1) / cards.length) * 100}%` }} />
               </span>
             </div>
           )}

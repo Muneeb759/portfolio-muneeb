@@ -57,10 +57,10 @@ export default function Hero() {
   }, []);
 
   return (
-    <section id="hero" ref={root} className="relative flex min-h-[100svh] items-center overflow-hidden bg-cream pb-16 pt-28 text-coal">
+    <section id="hero" ref={root} className="relative flex min-h-[100svh] items-center overflow-hidden bg-canvas pb-16 pt-28 text-fg">
       <div className="page grid items-center gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
         <div ref={copy}>
-          <p className="enter is-in tag flex items-center gap-2 text-coal/60">
+          <p className="enter is-in tag flex items-center gap-2 text-muted">
             <span className="live-dot h-2 w-2 rounded-full bg-[#16a34a]" aria-hidden />
             Software Developer at gulfHR · {profile.city}
           </p>
@@ -70,24 +70,24 @@ export default function Hero() {
             </span>
             <span className="mask is-in slow">
               <span>
-                that <em className="font-extrabold not-italic text-[#8B5E3C]">sees</em> and ships.
+                that <em className="font-extrabold not-italic text-accent">sees</em> and ships.
               </span>
             </span>
           </h1>
-          <p className="enter is-in mt-7 max-w-[34rem] text-[1.08rem] leading-relaxed text-coal/70" style={{ animationDelay: '250ms' }}>
+          <p className="enter is-in mt-7 max-w-[34rem] text-[1.08rem] leading-relaxed text-fg/75" style={{ animationDelay: '250ms' }}>
             Full-stack products on FastAPI, React and SQL Server, computer-vision systems, and flood-risk machine
             learning that passed peer review twice. I build things end to end, by myself if I have to.
           </p>
           <div className="enter is-in mt-9 flex flex-wrap items-center gap-3" style={{ animationDelay: '350ms' }}>
-            <button type="button" onClick={openHire} className="btn-fill">
+            <button type="button" onClick={openHire} className="btn-solid">
               Hire me
-              <span className="grid h-8 w-8 place-items-center rounded-full bg-white text-coal" aria-hidden>
+              <span className="grid h-8 w-8 place-items-center rounded-full bg-canvas text-fg" aria-hidden>
                 →
               </span>
             </button>
             <button
               type="button"
-              className="btn-ghost"
+              className="btn-outline"
               onClick={(e) => {
                 const r = e.currentTarget.getBoundingClientRect();
                 setAbilities({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
@@ -105,7 +105,7 @@ export default function Hero() {
             {/* spiral rings */}
             <div className="absolute inset-x-6 -top-3 flex justify-between" aria-hidden>
               {Array.from({ length: 11 }).map((_, k) => (
-                <span key={k} className="h-6 w-[7px] rounded-full border-2 border-[#9b958a] bg-cream" />
+                <span key={k} className="h-6 w-[7px] rounded-full border-2 border-[#9b958a] bg-[#e9e4da]" />
               ))}
             </div>
             {/* red margin line */}
@@ -146,7 +146,7 @@ export default function Hero() {
         </div>
       </div>
 
-      <a href="#doors" className="tag absolute bottom-7 left-1/2 hidden -translate-x-1/2 items-center gap-2 text-coal/60 transition-colors hover:text-coal sm:flex">
+      <a href="#doors" className="tag absolute bottom-7 left-1/2 hidden -translate-x-1/2 items-center gap-2 text-muted transition-colors hover:text-fg sm:flex">
         Scroll to the work <span aria-hidden>↓</span>
       </a>
 

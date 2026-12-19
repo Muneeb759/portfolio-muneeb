@@ -14,13 +14,14 @@ Design and motion inspired by [therishithakor.com](https://therishithakor.com/).
   - Light hero with a notepad that flips through my roles while the photo changes with it.
   - A "What I can do" card that opens with a particle burst.
 - **Doors:** four rooms (Web Development, Computer Vision, AI/ML Research, Open Source).
-  - A door swings open on hover.
-  - When clicked, the door opens, the dark room behind it fills the screen, and the next page fades in.
+  - Hover a door and it opens a crack, the others fade, and a checklist of what's inside slides in beside it.
+  - Click it and the door opens fully, its light comes on, and you walk in until the doorway fills the screen. Two screens with the room's name then slide apart to reveal the page.
+  - Going from one room to another: the screens close, you back out through the door into a hallway, it shuts, and you walk along to the next door.
 - **Clothesline**
   - Project screenshots pegged to a line.
   - On wide screens the section stays in place while scrolling moves the line sideways, and the background changes colour for each project.
 - **Gallery pages**
-  - Masked title reveal, and project cards that lift in as you scroll.
+  - Masked title reveal, and project cards that stack as you scroll (each stops near the top and the next slides over it).
   - Live simulations (flood-risk grid, vehicle tracking, crypto signals, flower classifier).
   - A reading-progress bar along the bottom.
 - **My Story:** a timeline that stays in place while you scroll.
@@ -28,8 +29,8 @@ Design and motion inspired by [therishithakor.com](https://therishithakor.com/).
   - The big year fades to the next one, with sonar rings behind it.
 - **Hire me:** a five-question brief that slides between steps, with a gentle stop for budgets under $500. It is sent through EmailJS.
 - **Everywhere**
-  - Fade-to-black page transitions.
-  - A swinging rope and bead on the right edge.
+  - Light and dark mode. The pull cord on the right edge is the light switch: click or drag the bead down. The choice is remembered, and the first visit follows the device setting.
+  - Fade transitions between the other pages.
   - Local time in the header and footer.
 - **Built properly**
   - Static export (no server needed).

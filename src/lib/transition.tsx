@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ComponentProps, type MouseEvent } from 'react';
-import DoorScene, { type Scene } from '@/components/DoorScene';
+import DoorScene, { type Phase, type Rect, type Scene } from '@/components/DoorScene';
 import { doors, type DoorKey } from './data';
 import { prefersReducedMotion } from './hooks';
 
@@ -13,16 +13,19 @@ import { prefersReducedMotion } from './hooks';
  * black, then the veil fades away.
  *
  *  - go(href): fade to black (300ms) → navigate → fade in (400ms). If the page
- *    you leave or the page you open is behind a door, the hallway scene plays
- *    instead: out through the old door, along the hallway, in through the new one.
- *  - doorGo(href): clicking a door on the home page. That door opens in place;
- *    at 600ms the screen is held black, at 900ms we navigate, and the new page fades in.
+ *    you leave or the page you open is behind a door, the door scene plays
+ *    instead (see DoorScene): out through the old door, along the hallway, in
+ *    through the new one.
+ *  - doorGo(href, rect): a door clicked on the home page opens where it stands
+ *    and we walk in through it.
+ * The door scene covers the screen, the new page loads underneath, then the
+ * scene uncovers it.
  */
 type Veil = 'clear' | 'fading-in' | 'black' | 'fading-out';
 
 type Ctx = {
   go: (href: string) => void;
-  doorGo: (href: string) => void;
+  doorGo: (href: string, origin: Rect, ajar?: boolean) => void;
   veil: Veil;
   hireOpen: boolean;
   openHire: () => void;
@@ -53,7 +56,7 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
   const timers = useRef<number[]>([]);
   const busy = useRef(false);
   const hash = useRef<string | null>(null);
-  const [scene, setScene] = useState<{ scene: Scene; href: string; id: number } | null>(null);
+  const [scene, setScene] = useState<{ scene: Scene; href: string; id: number; phase: Phase } | null>(null);
 
   const later = (fn: () => void, ms: number) => {
     timers.current.push(window.setTimeout(fn, ms));
@@ -78,7 +81,7 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
       const from = doorOf(pathname);
       const to = doorOf(path);
       if (from || to) {
-        setScene({ scene: { kind: from && to ? 'swap' : from ? 'exit' : 'enter', from, to }, href, id: Date.now() });
+        setScene({ scene: { kind: from && to ? 'swap' : from ? 'exit' : 'enter', from, to }, href, id: Date.now(), phase: 'cover' });
         return;
       }
       setVeil('fading-in');
@@ -90,25 +93,27 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
     [pathname, router],
   );
 
-  // The hallway scene has gone fully black: hold the veil and open the new page underneath.
+  // The door scene covers the screen: open the new page underneath it.
   const sceneHref = scene?.href;
+  const sceneId = scene?.id;
   const onCovered = useCallback(() => {
     if (!sceneHref) return;
-    setVeil('black');
     router.push(sceneHref);
-  }, [router, sceneHref]);
+    // If the page never changes (it should), uncover anyway rather than leave the scene up.
+    // Only for this scene: a later transition must not be cut short by this timer.
+    later(() => setScene((s) => (s && s.id === sceneId && s.phase === 'cover' ? { ...s, phase: 'reveal' } : s)), 4000);
+  }, [router, sceneHref, sceneId]);
+  const onRevealed = useCallback(() => {
+    setScene(null);
+    busy.current = false;
+  }, []);
 
-  const doorGo = useCallback(
-    (href: string) => {
-      if (busy.current) return;
-      busy.current = true;
-      // Phase 2: hold a full black screen from 600ms…
-      later(() => setVeil('black'), 600);
-      // Phase 3: …and navigate at 900ms.
-      later(() => router.push(href), 900);
-    },
-    [router],
-  );
+  const doorGo = useCallback((href: string, origin: Rect, ajar?: boolean) => {
+    if (busy.current) return;
+    busy.current = true;
+    hash.current = null;
+    setScene({ scene: { kind: 'enter', to: doorOf(href), origin, ajar }, href, id: Date.now(), phase: 'cover' });
+  }, []);
 
   // A new page has mounted under the black veil: jump to the #section if the link had one, then fade the veil away.
   useEffect(() => {
@@ -120,9 +125,13 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
         if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 72, behavior: 'instant' });
       });
     }
+    if (scene) {
+      // the new page is in: let the door scene uncover it
+      const id = window.setTimeout(() => setScene((s) => (s ? { ...s, phase: 'reveal' } : s)), 80);
+      return () => clearTimeout(id);
+    }
     if (veil === 'clear') return;
     const id = window.setTimeout(() => {
-      setScene(null);
       setVeil('fading-out');
       window.setTimeout(() => {
         setVeil('clear');
@@ -147,7 +156,7 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
       value={{ go, doorGo, veil, hireOpen, openHire: () => setHireOpen(true), closeHire: () => setHireOpen(false) }}
     >
       {children}
-      {scene && <DoorScene key={scene.id} scene={scene.scene} onCovered={onCovered} />}
+      {scene && <DoorScene key={scene.id} scene={scene.scene} phase={scene.phase} onCovered={onCovered} onRevealed={onRevealed} />}
     </TransitionCtx.Provider>
   );
 }

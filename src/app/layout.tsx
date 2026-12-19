@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import { TransitionProvider, Veil } from '@/lib/transition';
 import { SITE, profile } from '@/lib/data';
+import { themeScript } from '@/lib/theme';
 import Nav from '@/components/Nav';
 import Rope from '@/components/Rope';
 import Footer from '@/components/Footer';
@@ -39,7 +40,12 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { themeColor: '#111111' };
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f0ede8' },
+    { media: '(prefers-color-scheme: dark)', color: '#111111' },
+  ],
+};
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -63,7 +69,11 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${geist.variable} ${geistMono.variable}`}>
+    // the theme script sets the html class before React loads, so the class differs from the server HTML on purpose
+    <html lang="en" data-scroll-behavior="smooth" className={`${geist.variable} ${geistMono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
         <TransitionProvider>
           <a

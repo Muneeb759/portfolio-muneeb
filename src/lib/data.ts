@@ -34,11 +34,42 @@ export const abilities = [
 
 export type DoorKey = 'web-development' | 'computer-vision' | 'ai-ml-research' | 'open-source';
 
-export const doors: { key: DoorKey; plate: string; color: string; title: string }[] = [
-  { key: 'web-development', plate: 'Web Development', color: '#1a2744', title: 'Web Development' },
-  { key: 'computer-vision', plate: 'Computer Vision', color: '#2d1a3a', title: 'Computer Vision' },
-  { key: 'ai-ml-research', plate: 'AI/ML Research', color: '#2a3d2e', title: 'AI/ML Research' },
-  { key: 'open-source', plate: 'Open Source', color: '#5c2a1a', title: 'Open Source' },
+export type Door = { key: DoorKey; plate: string; color: string; title: string; tagline: string; points: string[] };
+
+/** The four doors. `tagline` and `points` show beside a door when you hover it. */
+export const doors: Door[] = [
+  {
+    key: 'web-development',
+    plate: 'Web Development',
+    color: '#1a2744',
+    title: 'Web Development',
+    tagline: 'Full-stack, database to dashboard',
+    points: ['FastAPI and Python back ends', 'React and Next.js front ends', 'SQL Server and T-SQL in production', 'Roles, secure sessions and audit trails', 'Offline-first PWA that syncs later'],
+  },
+  {
+    key: 'computer-vision',
+    plate: 'Computer Vision',
+    color: '#2d1a3a',
+    title: 'Computer Vision',
+    tagline: 'Cameras that count, track and read',
+    points: ['Vehicle detection with YOLOv8', 'Tracking across frames with ByteTrack', 'Licence-plate reading with two OCR engines', 'Image classification by transfer learning', 'Live results over WebSockets'],
+  },
+  {
+    key: 'ai-ml-research',
+    plate: 'AI/ML Research',
+    color: '#2a3d2e',
+    title: 'AI/ML Research',
+    tagline: 'Flood-risk ML, peer reviewed',
+    points: ['Rainfall, terrain and satellite radar data', 'LightGBM, chosen with AutoML', '82.7% F1 and 89.2% ROC AUC', 'Checked against UNOSAT flood maps', 'Two papers accepted in 2026'],
+  },
+  {
+    key: 'open-source',
+    plate: 'Open Source',
+    color: '#5c2a1a',
+    title: 'Open Source',
+    tagline: 'Read it, run it, fork it',
+    points: ['Flood-risk pipeline and dashboard', 'Traffic monitor, with Docker setup', 'Crypto ETL and analytics', 'Flower classifier notebooks', 'The code for this website'],
+  },
 ];
 
 export type Mockup =
@@ -264,11 +295,11 @@ export const galleries: Record<DoorKey, { title: string; subtitle: string; proje
 
 /** Clothesline gallery on the home page: real screenshots, one colour per project. */
 export const snapshots = [
-  { project: 'QORA', bg: '#e8e0d8', images: ['/img/qora-landing.webp', '/img/qora-login.webp'] },
-  { project: 'FloodSight', bg: '#d9e2dc', images: ['/img/floodsight_dashboard.webp'] },
-  { project: 'Traffic Monitor', bg: '#e8d5d0', images: ['/img/traffic_monitor.webp'] },
-  { project: 'Crypto Analytics', bg: '#d8dde8', images: ['/img/crypto_analytics.webp'] },
-  { project: 'Flower Classifier', bg: '#e6e2cf', images: ['/img/flower_classification.webp'] },
+  { project: 'QORA', bg: '#e8e0d8', bgDark: '#2a2520', images: ['/img/qora-landing.webp', '/img/qora-login.webp'] },
+  { project: 'FloodSight', bg: '#d9e2dc', bgDark: '#1d2923', images: ['/img/floodsight_dashboard.webp'] },
+  { project: 'Traffic Monitor', bg: '#e8d5d0', bgDark: '#2d2120', images: ['/img/traffic_monitor.webp'] },
+  { project: 'Crypto Analytics', bg: '#d8dde8', bgDark: '#1e2230', images: ['/img/crypto_analytics.webp'] },
+  { project: 'Flower Classifier', bg: '#e6e2cf', bgDark: '#29271a', images: ['/img/flower_classification.webp'] },
 ];
 
 /** My Story, newest first (scrolling down goes back in time). */

@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { TLink } from '@/lib/transition';
 import { profile } from '@/lib/data';
 import { useLocalTime } from '@/lib/hooks';
+import { toggleTheme, useTheme } from '@/lib/theme';
 
 const links = [
   { href: '/', label: 'Home' },
@@ -29,26 +30,17 @@ export function LocalTime({ withDate = true }: { withDate?: boolean }) {
 
 export default function Nav() {
   const pathname = usePathname();
-  // light = sitting over the light hero on the home page
-  const [light, setLight] = useState(pathname === '/');
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
   const menuBtn = useRef<HTMLButtonElement>(null);
+  const theme = useTheme();
 
+  // the bar gets a background once the page scrolls under it
   useEffect(() => {
-    const on = () => {
-      const hero = document.getElementById('hero');
-      const pastHero = hero ? window.scrollY > hero.offsetHeight - 64 : true;
-      setLight(!!hero && !pastHero);
-      setSolid(hero ? pastHero : window.scrollY > 12);
-    };
+    const on = () => setSolid(window.scrollY > 12);
     on();
     window.addEventListener('scroll', on, { passive: true });
-    window.addEventListener('resize', on);
-    return () => {
-      window.removeEventListener('scroll', on);
-      window.removeEventListener('resize', on);
-    };
+    return () => window.removeEventListener('scroll', on);
   }, [pathname]);
 
   const [lastPath, setLastPath] = useState(pathname);
@@ -73,21 +65,15 @@ export default function Nav() {
     };
   }, [open]);
 
-  const dark = !light || open;
-
   return (
     <header
-      className="fixed inset-x-0 top-0 z-50 transition-[background-color,backdrop-filter,color] duration-300 ease-out"
-      style={{
-        backgroundColor: solid || open ? 'rgba(17,17,17,0.95)' : 'transparent',
-        backdropFilter: solid ? 'blur(8px)' : 'none',
-        WebkitBackdropFilter: solid ? 'blur(8px)' : 'none',
-        color: dark ? '#fff' : '#111',
-      }}
+      className={`fixed inset-x-0 top-0 z-50 text-fg transition-[background-color,backdrop-filter] duration-300 ease-out ${
+        solid || open ? 'bg-canvas/90 backdrop-blur-md' : 'bg-transparent'
+      }`}
     >
       <nav className="mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-6 px-5 sm:px-8" aria-label="Main">
         <TLink href="/" className="text-[17px] font-extrabold tracking-tight" aria-label="Muhammad Muneeb, home">
-          Muneeb<span className="text-brass">.</span>
+          Muneeb<span className="text-accent">.</span>
         </TLink>
 
         <ul className="hidden items-center gap-1 text-[14px] lg:flex">
@@ -117,8 +103,7 @@ export default function Nav() {
             ref={menuBtn}
             type="button"
             onClick={() => setOpen((o) => !o)}
-            className="grid h-10 w-10 place-items-center rounded-full border border-current/20 lg:hidden"
-            style={{ borderColor: dark ? 'rgba(255,255,255,0.25)' : 'rgba(0,0,0,0.2)' }}
+            className="grid h-10 w-10 place-items-center rounded-full border border-fg/25 lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? 'Close menu' : 'Open menu'}
@@ -132,26 +117,34 @@ export default function Nav() {
       </nav>
 
       {open && (
-        <div id="mobile-menu" className="h-[calc(100dvh-4rem)] overflow-y-auto bg-coal px-5 pb-10 sm:px-8 lg:hidden">
-          <ul className="border-t border-white/10">
+        <div id="mobile-menu" className="h-[calc(100dvh-4rem)] overflow-y-auto bg-canvas px-5 pb-10 sm:px-8 lg:hidden">
+          <ul className="border-t border-fg/10">
             {links.map((l) => (
-              <li key={l.href} className="border-b border-white/10">
+              <li key={l.href} className="border-b border-fg/10">
                 <TLink
                   href={l.href}
                   aria-current={same(pathname, l.href) ? 'page' : undefined}
-                  className="block py-4 text-[2rem] font-extrabold tracking-tight text-white/60 aria-[current=page]:text-white"
+                  className="block py-4 text-[2rem] font-extrabold tracking-tight text-subtle aria-[current=page]:text-fg"
                 >
                   {l.label}
                 </TLink>
               </li>
             ))}
-            <li className="border-b border-white/10">
-              <TLink href="/open-source/" className="block py-4 text-[2rem] font-extrabold tracking-tight text-white/60">
+            <li className="border-b border-fg/10">
+              <TLink href="/open-source/" className="block py-4 text-[2rem] font-extrabold tracking-tight text-subtle">
                 Open Source
               </TLink>
             </li>
           </ul>
-          <p className="tag mt-8 text-white/50">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="mt-8 inline-flex items-center gap-3 rounded-full border border-fg/25 px-5 py-2.5 text-[15px]"
+          >
+            <span className={`h-3 w-3 rounded-full ${theme === 'dark' ? 'bg-fg/30' : 'bg-[#f5c451] shadow-[0_0_10px_#f5c451]'}`} aria-hidden />
+            {theme === 'dark' ? 'Turn the lights on' : 'Turn the lights off'}
+          </button>
+          <p className="tag mt-8 text-subtle">
             <LocalTime />
           </p>
         </div>

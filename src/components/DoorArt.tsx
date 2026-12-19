@@ -1,4 +1,4 @@
-import type { Ref } from 'react';
+import type { ReactNode, Ref } from 'react';
 
 /**
  * A door: wooden frame, a dark room behind it lit in the door's colour, and a
@@ -11,12 +11,15 @@ export default function DoorArt({
   roomRef,
   leafRef,
   leafClassName = '',
+  inside,
 }: {
   color: string;
   plate: string;
   roomRef?: Ref<HTMLDivElement>;
   leafRef?: Ref<HTMLDivElement>;
   leafClassName?: string;
+  /** Anything to put in the room behind the door (under the leaf). */
+  inside?: ReactNode;
 }) {
   return (
     <div>
@@ -28,6 +31,7 @@ export default function DoorArt({
           className="relative aspect-[1/1.9] overflow-hidden rounded-t-[4px] bg-black [container-type:inline-size] [perspective:1400px]"
           style={{ backgroundImage: `radial-gradient(ellipse 90% 55% at 50% 100%, ${color} 0%, #000 75%)` }}
         >
+          {inside}
           {/* leaf */}
           <div
             ref={leafRef}

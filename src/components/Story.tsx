@@ -5,9 +5,6 @@ import { story } from '@/lib/data';
 import { useMedia } from '@/lib/hooks';
 import MaskText, { Enter } from './MaskText';
 
-const FROM = [26, 15, 10]; // #1a0f0a, warm
-const TO = [10, 15, 26]; // #0a0f1a, cool
-const mix = (t: number) => `rgb(${FROM.map((a, i) => Math.round(a + (TO[i] - a) * t)).join(',')})`;
 
 /** Big year with sonar rings pulsing out behind it. The old year fades out as the new one fades in. */
 function Year({ year }: { year: string }) {
@@ -30,11 +27,11 @@ function Year({ year }: { year: string }) {
         ))}
       </div>
       {old && (
-        <span key={`out-${old}`} className="absolute text-[clamp(6rem,13vw,11rem)] font-extrabold leading-none tracking-[-0.06em] text-white" style={{ animation: 'fadeOut 450ms ease forwards' }} aria-hidden>
+        <span key={`out-${old}`} className="absolute text-[clamp(6rem,13vw,11rem)] font-extrabold leading-none tracking-[-0.06em] text-fg" style={{ animation: 'fadeOut 450ms ease forwards' }} aria-hidden>
           {old}
         </span>
       )}
-      <span key={`in-${cur}`} className="absolute text-[clamp(6rem,13vw,11rem)] font-extrabold leading-none tracking-[-0.06em] text-white" style={old ? { animation: 'fadeSwap 450ms ease both' } : undefined}>
+      <span key={`in-${cur}`} className="absolute text-[clamp(6rem,13vw,11rem)] font-extrabold leading-none tracking-[-0.06em] text-fg" style={old ? { animation: 'fadeSwap 450ms ease both' } : undefined}>
         {cur}
       </span>
     </div>
@@ -82,19 +79,21 @@ function Pinned() {
     <div>
       <section ref={section} className="relative h-[100svh] overflow-hidden" aria-label="Timeline">
         <div className="grid h-full grid-cols-[1fr_1fr]">
-          {/* left: the year, on a background that cools from warm brown to deep blue */}
-          <div className="relative flex items-center justify-center" style={{ backgroundColor: mix(progress) }}>
+          {/* left: the year, on a background that cools from warm to blue */}
+          <div className="relative flex items-center justify-center bg-[rgb(var(--story-a))]">
+            {/* the cool colour fades in over the warm one as you scroll (both change with the theme) */}
+            <div className="absolute inset-0 bg-[rgb(var(--story-b))]" style={{ opacity: progress }} aria-hidden />
             <Year year={s.year} />
-            <p className="tag absolute bottom-10 left-10 text-white/55">Scroll to go back in time</p>
+            <p className="tag absolute bottom-10 left-10 text-muted">Scroll to go back in time</p>
           </div>
 
           {/* right: the line, the dot, and the story */}
-          <div className="relative flex items-center bg-coal">
-            <div className="absolute bottom-[14%] left-10 top-[14%] w-px bg-white/15" aria-hidden>
+          <div className="relative flex items-center bg-canvas">
+            <div className="absolute bottom-[14%] left-10 top-[14%] w-px bg-fg/15" aria-hidden>
               {story.map((_, i) => (
                 <span
                   key={i}
-                  className={`absolute left-1/2 h-2 w-2 -translate-x-1/2 rounded-full transition-colors duration-300 ${i <= active ? 'bg-white/70' : 'bg-white/20'}`}
+                  className={`absolute left-1/2 h-2 w-2 -translate-x-1/2 rounded-full transition-colors duration-300 ${i <= active ? 'bg-fg/70' : 'bg-fg/20'}`}
                   style={{ top: `${(i / (story.length - 1)) * 100}%` }}
                 />
               ))}
@@ -105,15 +104,15 @@ function Pinned() {
             </div>
             <div className="pl-24 pr-12" aria-live="polite">
               <div key={active} style={{ animation: 'enter-up 450ms ease-out both' }}>
-                <p className="tag text-brass">{s.range}</p>
+                <p className="tag text-accent">{s.range}</p>
                 <h2 className="mt-4 max-w-[30rem] text-[clamp(2rem,3.4vw,3rem)] font-extrabold leading-[1.05] tracking-[-0.03em]">{s.title}</h2>
-                <p className="mt-3 text-[15px] text-white/55">{s.place}</p>
-                <ul className="mt-6 space-y-2 text-[1.02rem] text-white/75">
+                <p className="mt-3 text-[15px] text-subtle">{s.place}</p>
+                <ul className="mt-6 space-y-2 text-[1.02rem] text-fg/75">
                   {s.points.map((p) => (
                     <li key={p}>{p}</li>
                   ))}
                 </ul>
-                <p className="mt-10 font-mono text-[12px] text-white/55">
+                <p className="mt-10 font-mono text-[12px] text-subtle">
                   {String(active + 1).padStart(2, '0')} / {String(story.length).padStart(2, '0')}
                 </p>
               </div>
@@ -129,14 +128,14 @@ function Pinned() {
 function List() {
   return (
     <ol className="page relative pb-24 pt-4">
-      <span className="absolute bottom-24 left-[calc(1.25rem+5px)] top-4 w-px bg-white/15 sm:left-[calc(2rem+5px)]" aria-hidden />
+      <span className="absolute bottom-24 left-[calc(1.25rem+5px)] top-4 w-px bg-fg/15 sm:left-[calc(2rem+5px)]" aria-hidden />
       {story.map((s, i) => (
         <Enter key={s.title} as="li" className="relative pb-12 pl-10" delay={i * 40}>
-          <span className={`absolute left-0 top-2 h-[11px] w-[11px] rounded-full ${i === 0 ? 'bg-live' : 'bg-white/50'}`} aria-hidden />
-          <p className="tag text-brass">{s.range}</p>
+          <span className={`absolute left-0 top-2 h-[11px] w-[11px] rounded-full ${i === 0 ? 'bg-live' : 'bg-fg/50'}`} aria-hidden />
+          <p className="tag text-accent">{s.range}</p>
           <h2 className="mt-2 text-[1.6rem] font-extrabold leading-tight tracking-tight">{s.title}</h2>
-          <p className="mt-1 text-[14px] text-white/55">{s.place}</p>
-          <ul className="mt-3 space-y-1 text-white/75">
+          <p className="mt-1 text-[14px] text-subtle">{s.place}</p>
+          <ul className="mt-3 space-y-1 text-fg/75">
             {s.points.map((p) => (
               <li key={p}>{p}</li>
             ))}
@@ -154,9 +153,9 @@ export default function Story() {
   return (
     <>
       <section className="page pb-16 pt-32 sm:pt-40">
-        <p className="tag text-brass">My story</p>
+        <p className="tag text-accent">My story</p>
         <MaskText as="h1" now slow className="display mt-4 text-[clamp(2.8rem,8.5vw,7rem)]" lines={['From a CS classroom', 'to production code.']} />
-        <Enter as="p" className="mt-6 max-w-[38rem] text-[1.08rem] leading-relaxed text-white/60" delay={250}>
+        <Enter as="p" className="mt-6 max-w-[38rem] text-[1.08rem] leading-relaxed text-muted" delay={250}>
           Based in Karachi, and happiest when something I built is being used by real people. Here is how I got
           here, starting with now.
         </Enter>

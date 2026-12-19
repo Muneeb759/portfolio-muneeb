@@ -6,6 +6,7 @@ const v = (name) => `rgb(var(--${name}) / <alpha-value>)`;
 
 const config = {
   content: ['./src/**/*.{ts,tsx}'],
+  darkMode: 'class',
   theme: {
     extend: {
       colors: {
@@ -15,6 +16,16 @@ const config = {
         brass: '#c9a96e',
         bead: '#8B5E3C',
         live: '#4ade80',
+        // theme colours: change with light / dark mode (see globals.css)
+        canvas: v('canvas'),
+        fg: v('fg'),
+        surface: v('surface'),
+        muted: v('muted'),
+        subtle: v('subtle'),
+        accent: v('accent'),
+        success: v('success'),
+        danger: v('danger'),
+        // fixed colours used inside the project demos
         paper: v('paper'),
         sheet: v('sheet'),
         ink: v('ink'),
