@@ -24,9 +24,20 @@ export default function Contact() {
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     if (!formRef.current) return;
+    const data = new FormData(formRef.current);
+    const name = String(data.get('name') ?? '').trim();
+    const email = String(data.get('email') ?? '').trim();
+    const message = String(data.get('message') ?? '').trim();
     setState('sending');
     try {
-      await emailjs.sendForm('service_reucq2c', 'template_eg3174s', formRef.current, 'vGjfltx0_qwbg_xCc');
+      // Keys must match the variables in EmailJS template template_eg3174s:
+      // {{from_name}}, {{user_email}}, {{message}}. reply_to is for the template's Reply To field.
+      await emailjs.send(
+        'service_reucq2c',
+        'template_eg3174s',
+        { from_name: name, user_email: email, message, reply_to: email },
+        { publicKey: 'vGjfltx0_qwbg_xCc' },
+      );
       setState('sent');
       formRef.current.reset();
     } catch {
