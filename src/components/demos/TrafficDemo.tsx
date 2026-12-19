@@ -1,5 +1,7 @@
+'use client';
+
 import { useEffect, useRef, useState } from 'react';
-import { prefersReducedMotion, themeColor, useFrame, useOnScreen } from '../../hooks';
+import { prefersReducedMotion, themeColor, useFrame, useOnScreen } from '@/lib/hooks';
 
 const still = prefersReducedMotion();
 
@@ -38,6 +40,19 @@ function palette(): Palette {
     box: themeColor('flood'),
     onBox: themeColor('on-accent'),
   };
+}
+
+/** Moves every car forward and returns the ones that just crossed the count line. */
+function advance(list: Car[], dt: number, lineX: number) {
+  const crossed: Car[] = [];
+  for (const c of list) {
+    c.x += still ? 0 : c.v * dt;
+    if (!c.counted && c.x + c.w / 2 > lineX) {
+      c.counted = true;
+      crossed.push(c);
+    }
+  }
+  return crossed;
 }
 
 export default function TrafficDemo() {
@@ -97,14 +112,7 @@ export default function TrafficDemo() {
     ctx.font = '500 10px "JetBrains Mono", monospace';
     ctx.fillText('COUNT LINE', lineX + 6, 14);
 
-    const crossed: Car[] = [];
-    for (const c of cars.current) {
-      c.x += still ? 0 : c.v * dt;
-      if (!c.counted && c.x + c.w / 2 > lineX) {
-        c.counted = true;
-        crossed.push(c);
-      }
-    }
+    const crossed = advance(cars.current, dt, lineX);
     // recycle cars that left the frame
     cars.current = cars.current.filter((c) => c.x < W + 80);
     for (let lane = 0; lane < 3; lane++) {

@@ -1,5 +1,7 @@
+'use client';
+
 import { useEffect, useState } from 'react';
-import { prefersReducedMotion, useOnScreen } from '../../hooks';
+import { prefersReducedMotion, useOnScreen } from '@/lib/hooks';
 
 const N = 60;
 const W = 520;

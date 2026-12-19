@@ -1,0 +1,332 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Colours for the live project demos (dark, as they sit on dark cards). "R G B" values. */
+  :root {
+    --paper: 17 17 17;
+    --sheet: 26 26 26;
+    --ink: 237 233 224;
+    --graphite: 163 158 148;
+    --rule: 56 54 50;
+    --flood: 142 160 255;
+    --signal: 255 138 91;
+    --ok: 74 222 128;
+    --on-accent: 17 17 17;
+    color-scheme: dark;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+  }
+  body {
+    @apply bg-coal font-sans text-white antialiased;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  ::selection {
+    background: #c9a96e;
+    color: #111;
+  }
+  :focus-visible {
+    outline: 2px solid #c9a96e;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@layer components {
+  .page {
+    @apply mx-auto w-full max-w-page px-5 sm:px-8;
+  }
+  /* small uppercase tags and labels */
+  .tag {
+    @apply text-[0.7rem] uppercase tracking-[0.15em];
+  }
+  .display {
+    @apply font-extrabold leading-[0.95] tracking-[-0.04em];
+  }
+  .pill {
+    @apply inline-flex items-center gap-2 rounded-full px-3 py-1 text-[0.75rem];
+  }
+  .btn-fill {
+    @apply inline-flex items-center gap-3 rounded-full bg-coal py-3 pl-7 pr-3 text-[15px] font-medium text-white transition-[background-color,transform] duration-300 ease-out hover:scale-[1.03] hover:bg-[#333];
+  }
+  .btn-fill-light {
+    @apply inline-flex items-center gap-3 rounded-full bg-white py-3 pl-7 pr-3 text-[15px] font-medium text-coal transition-[background-color,transform] duration-300 ease-out hover:scale-[1.03] hover:bg-[#e5e2dc];
+  }
+  .btn-ghost {
+    @apply inline-flex items-center rounded-full border border-coal/70 px-7 py-3 text-[15px] font-medium text-coal transition-colors duration-300 ease-out hover:bg-black/5;
+  }
+  .btn-ghost-light {
+    @apply inline-flex items-center rounded-full border border-white/40 px-7 py-3 text-[15px] font-medium text-white transition-colors duration-300 ease-out hover:bg-white/10;
+  }
+  /* label style used inside the project demos */
+  .label {
+    @apply font-mono text-[11px] uppercase tracking-[0.14em] text-graphite;
+  }
+  .chip {
+    @apply inline-flex items-center rounded-full border border-white/10 bg-white/[0.08] px-3 py-1 text-[0.75rem] text-white/85;
+  }
+  .sheet {
+    @apply rounded-[22px] border border-rule bg-sheet;
+  }
+}
+
+/* ---------- masked text reveal: wrapper hides overflow, text rises into place ---------- */
+.mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em; /* keep descenders visible */
+}
+.mask > * {
+  display: block;
+  transform: translateY(105%);
+}
+.mask.is-in > * {
+  animation: rise 0.5s ease-out forwards;
+}
+.mask.is-in.slow > * {
+  animation-duration: 0.6s;
+}
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* fade + lift used for subtitles and cards on page entry */
+.enter {
+  opacity: 0;
+  transform: translateY(20px);
+}
+.enter.is-in {
+  animation: enter-up 0.4s ease-out forwards;
+}
+@keyframes enter-up {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- hero notepad flip ---------- */
+@keyframes slideDown {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+@keyframes slideUp {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes fadeSwap {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+  }
+}
+
+/* ---------- rope pendulum ---------- */
+@keyframes pendulum {
+  0% {
+    transform: rotate(-18deg);
+  }
+  50% {
+    transform: rotate(18deg);
+  }
+  100% {
+    transform: rotate(-18deg);
+  }
+}
+
+/* ---------- bottom strip rule grows on load ---------- */
+@keyframes grow-x {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+.grow-rule {
+  width: 0;
+  animation: grow-x 0.8s ease-out 0.5s forwards;
+}
+
+/* ---------- sonar rings behind the story year ---------- */
+@keyframes sonarPulse {
+  0% {
+    transform: scale(0.1);
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+.sonar-ring {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 169, 110, 0.15);
+  animation: sonarPulse 4s ease-out infinite;
+  opacity: 0;
+}
+
+/* ---------- live dot ---------- */
+@keyframes pulse-dot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(74, 222, 128, 0);
+  }
+}
+.live-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.caret {
+  animation: blink 1s steps(1) infinite;
+}
+
+/* ---------- clothesline: photos sway gently on the line ---------- */
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-1.2deg);
+  }
+  50% {
+    transform: rotate(1.2deg);
+  }
+}
+.sway {
+  transform-origin: 50% -20px;
+  animation: sway 5s ease-in-out infinite;
+}
+
+/* ---------- reduced motion: show everything, stop anything that loops ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .mask > *,
+  .enter {
+    transform: none !important;
+    opacity: 1 !important;
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---------- hire modal: steps slide sideways, both at once ---------- */
+.stack {
+  display: grid;
+}
+.stack > * {
+  grid-area: 1 / 1;
+}
+@keyframes step-out-left {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+}
+@keyframes step-in-right {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+@keyframes step-out-right {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+@keyframes step-in-left {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+.step-out-1 {
+  animation: step-out-left 300ms ease-in-out forwards;
+}
+.step-in-1 {
+  animation: step-in-right 300ms ease-in-out forwards;
+}
+.step-out--1 {
+  animation: step-out-right 300ms ease-in-out forwards;
+}
+.step-in--1 {
+  animation: step-in-left 300ms ease-in-out forwards;
+}
+@keyframes gate-in {
+  from {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes gate-out {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+}

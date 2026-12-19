@@ -1,45 +1,62 @@
+'use client';
+
+import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { Menu, Moon, Sun, X } from 'lucide-react';
-import { useClock, useTheme } from '../hooks';
-import { profile } from '../data';
+import { TLink } from '@/lib/transition';
+import { profile } from '@/lib/data';
+import { useLocalTime } from '@/lib/hooks';
 
 const links = [
-  { href: '#projects', label: 'Projects' },
-  { href: '#experience', label: 'Experience' },
-  { href: '#skills', label: 'Skills' },
-  { href: '#research', label: 'Research' },
-  { href: '#contact', label: 'Contact' },
+  { href: '/', label: 'Home' },
+  { href: '/web-development/', label: 'Web Development' },
+  { href: '/computer-vision/', label: 'Computer Vision' },
+  { href: '/ai-ml-research/', label: 'AI/ML Research' },
+  { href: '/my-story/', label: 'My Story' },
+  { href: '/contact/', label: 'Contact' },
 ];
 
-function ThemeToggle() {
-  const [dark, toggle] = useTheme();
+const same = (a: string, b: string) => a.replace(/\/$/, '') === b.replace(/\/$/, '');
+
+export function LocalTime({ withDate = true }: { withDate?: boolean }) {
+  const { time, date } = useLocalTime(profile.timeZone);
   return (
-    <button
-      type="button"
-      onClick={toggle}
-      className="grid h-10 w-10 place-items-center rounded-full border border-rule bg-sheet text-ink transition-colors hover:border-ink/40"
-      aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
-      title={dark ? 'Light theme' : 'Dark theme'}
-    >
-      {dark ? <Sun size={17} aria-hidden /> : <Moon size={17} aria-hidden />}
-    </button>
+    <span className="whitespace-nowrap tabular-nums">
+      Local time {time || '—'}
+      {withDate && date && <span className="hidden xl:inline"> · {date}</span>}
+    </span>
   );
 }
 
 export default function Nav() {
-  const time = useClock('Asia/Karachi');
-  const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
+  // light = sitting over the light hero on the home page
+  const [light, setLight] = useState(pathname === '/');
+  const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
   const menuBtn = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 12);
+    const on = () => {
+      const hero = document.getElementById('hero');
+      const pastHero = hero ? window.scrollY > hero.offsetHeight - 64 : true;
+      setLight(!!hero && !pastHero);
+      setSolid(hero ? pastHero : window.scrollY > 12);
+    };
     on();
     window.addEventListener('scroll', on, { passive: true });
-    return () => window.removeEventListener('scroll', on);
-  }, []);
+    window.addEventListener('resize', on);
+    return () => {
+      window.removeEventListener('scroll', on);
+      window.removeEventListener('resize', on);
+    };
+  }, [pathname]);
 
-  // close the mobile menu with Escape, and when the screen grows past the mobile size
+  const [lastPath, setLastPath] = useState(pathname);
+  if (pathname !== lastPath) {
+    setLastPath(pathname);
+    setOpen(false);
+  }
+
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -48,85 +65,95 @@ export default function Nav() {
         menuBtn.current?.focus();
       }
     };
-    const mq = window.matchMedia('(min-width: 768px)');
-    const onWide = () => mq.matches && setOpen(false);
+    document.documentElement.style.overflow = 'hidden';
     window.addEventListener('keydown', onKey);
-    mq.addEventListener('change', onWide);
     return () => {
+      document.documentElement.style.overflow = '';
       window.removeEventListener('keydown', onKey);
-      mq.removeEventListener('change', onWide);
     };
   }, [open]);
 
-  const solid = scrolled || open;
+  const dark = !light || open;
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300 ${
-        solid ? 'border-b border-rule bg-paper/85 backdrop-blur-md' : 'border-b border-transparent'
-      }`}
+      className="fixed inset-x-0 top-0 z-50 transition-[background-color,backdrop-filter,color] duration-300 ease-out"
+      style={{
+        backgroundColor: solid || open ? 'rgba(17,17,17,0.95)' : 'transparent',
+        backdropFilter: solid ? 'blur(8px)' : 'none',
+        WebkitBackdropFilter: solid ? 'blur(8px)' : 'none',
+        color: dark ? '#fff' : '#111',
+      }}
     >
-      <nav className="page flex h-16 items-center justify-between gap-4" aria-label="Main">
-        <a href="#top" className="flex items-baseline gap-2" aria-label="Muhammad Muneeb, back to top">
-          <span className="font-display text-xl font-extrabold tracking-tight">M/M</span>
-          <span className="hidden whitespace-nowrap font-serif text-lg italic text-graphite sm:inline md:hidden lg:inline">field notes</span>
-        </a>
+      <nav className="mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-6 px-5 sm:px-8" aria-label="Main">
+        <TLink href="/" className="text-[17px] font-extrabold tracking-tight" aria-label="Muhammad Muneeb, home">
+          Muneeb<span className="text-brass">.</span>
+        </TLink>
 
-        <ul className="hidden items-center gap-1 md:flex">
-          {links.map((l) => (
-            <li key={l.href}>
-              <a
+        <ul className="hidden items-center gap-1 text-[14px] lg:flex">
+          {links.map((l, i) => (
+            <li key={l.href} className="flex items-center">
+              {i > 0 && (
+                <span className="mx-1 opacity-25" aria-hidden>
+                  |
+                </span>
+              )}
+              <TLink
                 href={l.href}
-                className="rounded-full px-3 py-1.5 text-[15px] text-graphite transition-colors hover:bg-ink/5 hover:text-ink"
+                aria-current={same(pathname, l.href) ? 'page' : undefined}
+                className="rounded-full px-2 py-1 opacity-70 transition-opacity hover:opacity-100 aria-[current=page]:opacity-100"
               >
                 {l.label}
-              </a>
+              </TLink>
             </li>
           ))}
         </ul>
 
-        <div className="flex items-center gap-2 sm:gap-3">
-          <span className="hidden items-center gap-2 rounded-full border border-rule bg-sheet px-3 py-1.5 font-mono text-[12px] text-graphite xl:inline-flex">
-            Karachi <span className="text-ink">{time}</span> PKT
+        <div className="flex items-center gap-3 text-[13px]">
+          <span className="hidden opacity-70 md:inline">
+            <LocalTime />
           </span>
-          <ThemeToggle />
-          <a href="#contact" className="btn-ink hidden whitespace-nowrap !px-4 !py-2 !text-[14px] sm:inline-flex">
-            Let&apos;s talk
-          </a>
           <button
             ref={menuBtn}
             type="button"
             onClick={() => setOpen((o) => !o)}
-            className="grid h-10 w-10 place-items-center rounded-full bg-ink text-paper md:hidden"
+            className="grid h-10 w-10 place-items-center rounded-full border border-current/20 lg:hidden"
+            style={{ borderColor: dark ? 'rgba(255,255,255,0.25)' : 'rgba(0,0,0,0.2)' }}
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? 'Close menu' : 'Open menu'}
           >
-            {open ? <X size={18} aria-hidden /> : <Menu size={18} aria-hidden />}
+            <span className="relative block h-3 w-4" aria-hidden>
+              <span className={`absolute left-0 h-[2px] w-4 bg-current transition-transform duration-300 ${open ? 'top-[5px] rotate-45' : 'top-0'}`} />
+              <span className={`absolute left-0 h-[2px] w-4 bg-current transition-transform duration-300 ${open ? 'top-[5px] -rotate-45' : 'top-[10px]'}`} />
+            </span>
           </button>
         </div>
       </nav>
 
       {open && (
-        <div id="mobile-menu" className="menu-in border-t border-rule bg-paper md:hidden">
-          <ul className="page flex flex-col py-3">
+        <div id="mobile-menu" className="h-[calc(100dvh-4rem)] overflow-y-auto bg-coal px-5 pb-10 sm:px-8 lg:hidden">
+          <ul className="border-t border-white/10">
             {links.map((l) => (
-              <li key={l.href} className="border-b border-rule">
-                <a
+              <li key={l.href} className="border-b border-white/10">
+                <TLink
                   href={l.href}
-                  onClick={() => setOpen(false)}
-                  className="flex items-center justify-between py-3.5 font-display text-2xl font-bold tracking-tight"
+                  aria-current={same(pathname, l.href) ? 'page' : undefined}
+                  className="block py-4 text-[2rem] font-extrabold tracking-tight text-white/60 aria-[current=page]:text-white"
                 >
                   {l.label}
-                </a>
+                </TLink>
               </li>
             ))}
-            <li className="pt-4">
-              <a href={profile.resume} target="_blank" rel="noreferrer" className="btn-line w-full justify-center">
-                Résumé
-              </a>
+            <li className="border-b border-white/10">
+              <TLink href="/open-source/" className="block py-4 text-[2rem] font-extrabold tracking-tight text-white/60">
+                Open Source
+              </TLink>
             </li>
           </ul>
+          <p className="tag mt-8 text-white/50">
+            <LocalTime />
+          </p>
         </div>
       )}
     </header>

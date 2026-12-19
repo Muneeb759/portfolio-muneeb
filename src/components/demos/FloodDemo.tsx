@@ -1,6 +1,7 @@
+'use client';
+
 import { useMemo, useRef, useState } from 'react';
-import { Play, Pause } from 'lucide-react';
-import { useFrame, useOnScreen } from '../../hooks';
+import { useFrame, useOnScreen } from '@/lib/hooks';
 
 const COLS = 14;
 const ROWS = 7; // 98 cells, like the real study grid
@@ -87,7 +88,11 @@ export default function FloodDemo() {
           className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-ink text-paper transition-colors hover:bg-flood"
           aria-label={playing ? 'Pause monsoon simulation' : 'Play monsoon simulation'}
         >
-          {playing ? <Pause size={15} /> : <Play size={15} className="translate-x-[1px]" />}
+          {playing ? (
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden><rect x="6" y="4" width="4" height="16" rx="1" /><rect x="14" y="4" width="4" height="16" rx="1" /></svg>
+          ) : (
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden className="translate-x-[1px]"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z" /></svg>
+          )}
         </button>
         <label className="flex flex-1 items-center gap-3">
           <span className="sr-only">Daily rainfall</span>
