@@ -8,24 +8,27 @@ Source code for my personal portfolio: a single-page React + TypeScript site sty
 
 ## Features
 
-- One scrolling page: hero, projects, training log (experience), research, stack and contact
+- One scrolling page: hero, selected projects, experience, technical skills, research & publications, education, certifications and contact
+- Light and dark theme: follows the device setting until the visitor picks one, and remembers the choice
 - Hero portrait with animated YOLO-style detection boxes
-- Live simulations for each project: FloodSight risk grid with a rainfall slider, a vehicle-tracking feed with a count line and OCR log, a crypto signal chart and a 17-class softmax
-- Sticky "training log" timeline with a rolling year and a falling loss curve
-- Contact form powered by EmailJS, plus copy-to-clipboard email
-- Respects `prefers-reduced-motion`; demos pause when off screen
-- Open Graph preview image, favicon and a Netlify `_redirects` file so old links still load
+- Live simulations for the three selected projects: FloodSight risk grid with a rainfall slider, a vehicle-tracking feed with a count line and OCR log, and a crypto signal chart
+- Works on phones: menu button with a full-width menu below 768px
+- Contact form powered by EmailJS (loaded only when a message is sent), plus a mailto link and copy-to-clipboard email
+- Accessibility: skip link, labelled form fields, keyboard-friendly menu, colour contrast checked to WCAG AA in both themes
+- SEO: page description, Open Graph and Twitter tags, schema.org Person data, `robots.txt` and `sitemap.xml`
+- Respects `prefers-reduced-motion`; demos pause when off screen; images are WebP
 
 ## Project structure
 
 ```
 src/
   App.tsx
-  data.ts          (all content: projects, experience, papers, stack, certifications)
-  hooks.ts         (scroll reveal, on-screen, animation frame, clock)
-  components/      (Nav, Hero, Work, TrainingLog, Research, Stack, Contact)
-  components/demos (FloodDemo, TrafficDemo, CryptoDemo, FlowerDemo)
-public/            (favicon.svg, og.jpg, _redirects)
+  data.ts          (all content: projects, experience, education, papers, skills, certifications)
+  hooks.ts         (scroll reveal, on-screen, animation frame, clock, theme)
+  index.css        (theme colours for light and dark mode)
+  components/      (Nav, Hero, Projects, Experience, Skills, Research, Credentials, Contact)
+  components/demos (FloodDemo, TrafficDemo, CryptoDemo)
+public/            (favicon.svg, og.jpg, robots.txt, sitemap.xml, _redirects)
 ```
 
 To change any text on the site, edit `src/data.ts`.

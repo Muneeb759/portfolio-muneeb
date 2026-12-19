@@ -1,20 +1,17 @@
-import floodImg from './assets/floodsight_dashboard.jpg';
-import trafficImg from './assets/traffic_monitor.jpg';
-import cryptoImg from './assets/crypto_analytics.jpg';
-import flowerImg from './assets/flower_classification.jpg';
+import floodImg from './assets/floodsight_dashboard.webp';
+import trafficImg from './assets/traffic_monitor.webp';
+import cryptoImg from './assets/crypto_analytics.webp';
 
 export const profile = {
   name: 'Muhammad Muneeb',
   email: 'muneebameer2004@gmail.com',
   github: 'https://github.com/Muneeb759',
   linkedin: 'https://www.linkedin.com/in/muhammad-muneeb19/',
-  linktree: 'https://linktr.ee/muneeb19',
-  instagram: 'https://www.instagram.com/m_muneeb._/',
   credly: 'https://www.credly.com/users/m.muneeb',
   resume: 'https://drive.google.com/file/d/1iYwEPNzarmzpZ3PReb-GdzHRPG_a2r5H/view',
 };
 
-export type DemoKind = 'flood' | 'traffic' | 'crypto' | 'flower';
+export type DemoKind = 'flood' | 'traffic' | 'crypto';
 
 export type Project = {
   id: string;
@@ -30,6 +27,7 @@ export type Project = {
   demo: DemoKind;
 };
 
+/** The three strongest projects, shown with a live demo each. */
 export const projects: Project[] = [
   {
     id: 'floodsight',
@@ -97,76 +95,75 @@ export const projects: Project[] = [
     image: cryptoImg,
     demo: 'crypto',
   },
+];
+
+/** Smaller projects listed under the selected three. */
+export const moreProjects = [
   {
-    id: 'flower',
-    tag: 'Deep learning',
     title: 'Flower Species Classifier',
-    subtitle: '17 classes, custom CNN → Xception',
-    summary:
-      'A 17-class image classifier that moved from a custom CNN to Xception transfer learning, with augmentation, dropout and early stopping.',
-    points: [
-      'Started from a hand-built CNN baseline to measure what transfer learning adds.',
-      'Augmentation, dropout and early stopping to keep the model from over-fitting.',
-    ],
-    metrics: [
-      { value: '~94%', label: 'test accuracy' },
-      { value: '17', label: 'classes' },
-    ],
-    stack: ['TensorFlow/Keras', 'Xception', 'CNN', 'Python'],
+    summary: '17-class image classifier: a custom CNN baseline, then Xception transfer learning. About 94% test accuracy.',
+    stack: ['TensorFlow/Keras', 'Xception'],
     repo: 'https://github.com/Muneeb759/Flower-Classification-with-17-class-identification',
-    image: flowerImg,
-    demo: 'flower',
   },
 ];
 
-export type LogEntry = {
-  year: string;
-  period: string;
+export type Job = {
   role: string;
   org: string;
+  orgNote: string;
+  period: string;
   place: string;
-  points: string[];
+  current?: boolean;
+  responsibilities: string[];
+  built: string[];
+  stack: string[];
 };
 
 /** Newest first. */
-export const trainingLog: LogEntry[] = [
+export const experience: Job[] = [
   {
-    year: '2025',
-    period: 'Oct 2025 — now',
     role: 'Software Developer',
-    org: 'gulfHR (HRMS, UAE)',
+    org: 'gulfHR',
+    orgNote: 'HR & payroll software, UAE',
+    period: 'Oct 2025 — Present',
     place: 'Remote',
-    points: [
+    current: true,
+    responsibilities: [
       'Own HRMS projects end to end for international clients: requirements, build, testing, go-live and support.',
-      'Built a Gemini-powered HR chatbot (FastAPI + React) that answers questions about leave balance, leave history and profile.',
-      'Made it injection-resistant: the LLM only classifies intent; the backend runs allow-listed, parameterised SQL bound to the signed-in employee.',
-      'T-SQL and Python data work across payroll, leave, performance and onboarding; client communication and training.',
+      'T-SQL and Python data work across payroll, leave, performance and onboarding.',
+      'Client communication and user training.',
     ],
+    built: [
+      'A Gemini-powered HR chatbot (FastAPI + React) that answers employee questions about leave balance, leave history and profile.',
+      'Made it injection-resistant: the LLM only classifies intent; the backend runs allow-listed, parameterised SQL bound to the signed-in employee.',
+    ],
+    stack: ['T-SQL', 'SQL Server', 'Python', 'FastAPI', 'React', 'Gemini API'],
   },
   {
-    year: '2024',
-    period: 'Oct 2024 — Sep 2025',
     role: 'Jr. Software Developer',
     org: 'SuperNova Solutions',
+    orgNote: 'SAP Business One partner',
+    period: 'Oct 2024 — Sep 2025',
     place: 'Karachi',
-    points: [
-      'Built SAP Business One add-ons and a custom web portal (React, ASP.NET, Node.js).',
-      'Integrated FBR e-invoicing for Pakistani tax compliance.',
-      'Advanced T-SQL for reporting and automated business logic; on-site client support.',
+    responsibilities: [
+      'Built SAP Business One add-ons and a custom web portal.',
+      'Advanced T-SQL for reporting and automated business logic.',
+      'On-site client support.',
     ],
-  },
-  {
-    year: '2022',
-    period: '2022 — Nov 2026',
-    role: 'BS Computer Science',
-    org: 'Dawood University of Engineering & Technology',
-    place: 'Karachi',
-    points: [
-      'Graduated November 2026.',
-      'Final-year project FloodSight accepted at the DSSE Research Symposium (Habib University) and EESD 2026 (Mehran University).',
-    ],
+    built: ['FBR e-invoicing integration for Pakistani tax compliance.'],
+    stack: ['SAP Business One SDK', 'T-SQL', 'SQL Server', 'ASP.NET', 'React', 'Node.js'],
   },
 ];
+
+export const education = {
+  degree: 'BS Computer Science',
+  school: 'Dawood University of Engineering & Technology',
+  place: 'Karachi',
+  period: '2022 — 2026',
+  note: 'Graduated November 2026.',
+  project:
+    'Final-year project FloodSight, accepted at the DSSE Research Symposium (Habib University) and EESD 2026 (Mehran University).',
+};
 
 export const papers = [
   {

@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { prefersReducedMotion, useFrame, useOnScreen } from '../../hooks';
+import { prefersReducedMotion, themeColor, useFrame, useOnScreen } from '../../hooks';
 
 const still = prefersReducedMotion();
 
 type Car = { id: number; lane: number; x: number; v: number; w: number; color: string; plate: string; counted: boolean };
 
-const COLORS = ['#16140F', '#5C584F', '#B9B2A3', '#2340D9', '#8A3B12', '#E8E3D8'];
+// mid-tone car colours that stand out on both the light and the dark road
+const COLORS = ['#4A4740', '#8C8577', '#2340D9', '#8A3B12', '#2F6B57', '#B9B2A3'];
 const LETTERS = 'ABCDEGHKLMNPRSTVWXYZ';
 
 let nextId = 11;
@@ -26,8 +27,22 @@ function spawn(lane: number, x: number): Car {
   };
 }
 
+type Palette = { dark: boolean; road: string; lane: string; line: string; box: string; onBox: string };
+
+function palette(): Palette {
+  return {
+    dark: document.documentElement.classList.contains('dark'),
+    road: themeColor('rule'),
+    lane: themeColor('sheet'),
+    line: themeColor('signal'),
+    box: themeColor('flood'),
+    onBox: themeColor('on-accent'),
+  };
+}
+
 export default function TrafficDemo() {
   const canvas = useRef<HTMLCanvasElement>(null);
+  const colors = useRef<Palette | null>(null);
   const cars = useRef<Car[]>([]);
   const [count, setCount] = useState(0);
   const [log, setLog] = useState<{ id: number; plate: string }[]>([]);
@@ -49,14 +64,18 @@ export default function TrafficDemo() {
     }
     const ctx = cv.getContext('2d')!;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    // re-read the theme colours only when the theme changes
+    const isDark = document.documentElement.classList.contains('dark');
+    if (!colors.current || colors.current.dark !== isDark) colors.current = palette();
+    const pal = colors.current;
 
     const laneH = H / 3;
     const lineX = W * 0.62;
 
     // road
-    ctx.fillStyle = '#E4DED1';
+    ctx.fillStyle = pal.road;
     ctx.fillRect(0, 0, W, H);
-    ctx.strokeStyle = '#FBF9F4';
+    ctx.strokeStyle = pal.lane;
     ctx.lineWidth = 2;
     ctx.setLineDash([14, 12]);
     for (let i = 1; i < 3; i++) {
@@ -68,13 +87,13 @@ export default function TrafficDemo() {
     ctx.setLineDash([]);
 
     // counting line
-    ctx.strokeStyle = '#E2541B';
+    ctx.strokeStyle = pal.line;
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(lineX, 6);
     ctx.lineTo(lineX, H - 6);
     ctx.stroke();
-    ctx.fillStyle = '#E2541B';
+    ctx.fillStyle = pal.line;
     ctx.font = '500 10px "JetBrains Mono", monospace';
     ctx.fillText('COUNT LINE', lineX + 6, 14);
 
@@ -106,15 +125,15 @@ export default function TrafficDemo() {
       ctx.fillRect(c.x + c.w * 0.58, y + 3, c.w * 0.18, h - 6);
       // detection box
       const pad = 5;
-      ctx.strokeStyle = '#2340D9';
+      ctx.strokeStyle = pal.box;
       ctx.lineWidth = 1.5;
       ctx.strokeRect(c.x - pad, y - pad, c.w + pad * 2, h + pad * 2);
       const tag = `car #${c.id} ${(0.86 + ((c.id * 7) % 13) / 100).toFixed(2)}`;
       ctx.font = '500 9.5px "JetBrains Mono", monospace';
       const tw = ctx.measureText(tag).width + 8;
-      ctx.fillStyle = '#2340D9';
+      ctx.fillStyle = pal.box;
       ctx.fillRect(c.x - pad, y - pad - 13, tw, 13);
-      ctx.fillStyle = '#fff';
+      ctx.fillStyle = pal.onBox;
       ctx.fillText(tag, c.x - pad + 4, y - pad - 3.5);
     }
 
@@ -156,7 +175,7 @@ export default function TrafficDemo() {
           </ul>
         </div>
       </div>
-      <p className="font-mono text-[10.5px] leading-snug text-graphite/80">
+      <p className="font-mono text-[10.5px] leading-snug text-graphite">
         Illustration of the pipeline: YOLOv8 detects, ByteTrack keeps the ID, OCR reads the plate.
       </p>
     </div>

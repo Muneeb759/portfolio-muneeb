@@ -1,16 +1,16 @@
 import { useEffect, useState } from 'react';
 import { ArrowDownRight, FileText } from 'lucide-react';
-import photo from '../assets/muneeb.jpg';
+import photo from '../assets/muneeb.webp';
 import { profile } from '../data';
 import { prefersReducedMotion } from '../hooks';
 
 const verbs = ['see.', 'predict.', 'answer safely.', 'ship.'];
 
-/** Boxes in % of the 4:5 frame, placed on the cropped portrait. */
+/** Boxes in % of the 4:5 frame, placed on the cropped portrait. Fixed colours: they sit on the photo, not the page. */
 const detections = [
-  { label: 'ml_engineer', conf: '0.97', top: 13, left: 35, w: 37, h: 33, delay: 0.5, color: 'flood' },
-  { label: 'software_developer', conf: '0.98', top: 45, left: 6, w: 88, h: 54, delay: 1.0, color: 'ink' },
-  { label: 'researcher', conf: '0.91', top: 70, left: 50, w: 14, h: 8, delay: 1.5, color: 'signal' },
+  { label: 'ml_engineer', conf: '0.97', top: 13, left: 35, w: 37, h: 33, delay: 0.5, color: '#2340D9' },
+  { label: 'software_developer', conf: '0.98', top: 45, left: 6, w: 88, h: 54, delay: 1.0, color: '#16140F' },
+  { label: 'researcher', conf: '0.91', top: 70, left: 50, w: 14, h: 8, delay: 1.5, color: '#B93D0B' },
 ] as const;
 
 function Typewriter() {
@@ -60,11 +60,12 @@ function Portrait() {
             className="h-full w-full object-cover object-[50%_20%]"
             width={1024}
             height={725}
+            decoding="async"
             fetchPriority="high"
           />
           {/* scan line */}
           <div
-            className="pointer-events-none absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-transparent via-flood/15 to-transparent"
+            className="pointer-events-none absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-transparent via-[#2340D9]/15 to-transparent"
             style={{ animation: 'scan 1.6s cubic-bezier(.5,0,.5,1) 0.1s 1 both' }}
             aria-hidden
           />
@@ -76,18 +77,12 @@ function Portrait() {
               aria-hidden
             >
               <div
-                className={`h-full w-full border-2 ${
-                  d.color === 'flood' ? 'border-flood' : d.color === 'signal' ? 'border-signal' : 'border-ink'
-                }`}
-                style={{
-                  animation: `tag-in .45s ease-out ${d.delay}s both`,
-                }}
+                className="h-full w-full border-2"
+                style={{ borderColor: d.color, animation: `tag-in .45s ease-out ${d.delay}s both` }}
               />
               <span
-                className={`absolute -top-[22px] left-[-2px] whitespace-nowrap px-1.5 py-0.5 font-mono text-[10.5px] leading-none text-white ${
-                  d.color === 'flood' ? 'bg-flood' : d.color === 'signal' ? 'bg-signal' : 'bg-ink'
-                }`}
-                style={{ animation: `tag-in .45s ease-out ${d.delay + 0.15}s both` }}
+                className="absolute -top-[22px] left-[-2px] whitespace-nowrap px-1.5 py-0.5 font-mono text-[10.5px] leading-none text-white"
+                style={{ backgroundColor: d.color, animation: `tag-in .45s ease-out ${d.delay + 0.15}s both` }}
               >
                 {d.label} {d.conf}
               </span>
@@ -129,8 +124,8 @@ export default function Hero() {
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-3">
-            <a href="#work" className="btn-ink">
-              See the systems <ArrowDownRight size={18} aria-hidden />
+            <a href="#projects" className="btn-ink">
+              View projects <ArrowDownRight size={18} aria-hidden />
             </a>
             <a href={profile.resume} target="_blank" rel="noreferrer" className="btn-line">
               <FileText size={17} aria-hidden /> Résumé
@@ -143,10 +138,9 @@ export default function Hero() {
               ['82.7%', 'F1, FloodSight'],
               ['AWS', 'Solutions Architect'],
             ].map(([v, l]) => (
-              <div key={l}>
-                <dt className="sr-only">{l}</dt>
+              <div key={l} className="flex flex-col-reverse">
+                <dt className="label mt-1 !normal-case !tracking-normal">{l}</dt>
                 <dd className="font-display text-2xl font-bold tracking-tight sm:text-3xl">{v}</dd>
-                <dd className="label mt-1 !normal-case !tracking-normal">{l}</dd>
               </div>
             ))}
           </dl>

@@ -3,6 +3,33 @@
 @tailwind utilities;
 
 @layer base {
+  /* Theme colours as "R G B". Contrast checked against WCAG AA (4.5:1 for text). */
+  :root {
+    --paper: 243 239 230;
+    --sheet: 251 249 244;
+    --ink: 22 20 15;
+    --graphite: 92 88 79;
+    --rule: 220 213 198;
+    --flood: 35 64 217;
+    --signal: 185 61 11;
+    --ok: 21 114 64;
+    --on-accent: 255 255 255;
+    --night: 22 20 15;
+    color-scheme: light;
+  }
+  .dark {
+    --paper: 17 17 15;
+    --sheet: 27 26 23;
+    --ink: 237 233 224;
+    --graphite: 169 163 150;
+    --rule: 54 52 47;
+    --flood: 142 160 255;
+    --signal: 255 138 91;
+    --ok: 74 222 128;
+    --on-accent: 17 17 15;
+    --night: 9 9 8;
+    color-scheme: dark;
+  }
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 80px;
@@ -12,15 +39,15 @@
     font-optical-sizing: auto;
     /* faint graph-paper grid, like a lab notebook */
     background-image:
-      linear-gradient(to right, rgba(22, 20, 15, 0.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(22, 20, 15, 0.045) 1px, transparent 1px);
+      linear-gradient(to right, rgb(var(--ink) / 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(var(--ink) / 0.045) 1px, transparent 1px);
     background-size: 28px 28px;
   }
   ::selection {
-    @apply bg-flood text-white;
+    @apply bg-flood text-on-accent;
   }
   :focus-visible {
-    outline: 2px solid theme('colors.flood');
+    outline: 2px solid rgb(var(--flood));
     outline-offset: 3px;
     border-radius: 4px;
   }
@@ -46,11 +73,47 @@
     @apply btn border border-ink/80 text-ink hover:bg-ink hover:text-paper;
   }
   .sheet {
-    @apply rounded-[22px] border border-rule bg-sheet shadow-[0_1px_0_rgba(22,20,15,0.04),0_18px_40px_-28px_rgba(22,20,15,0.35)];
+    @apply rounded-[22px] border border-rule bg-sheet shadow-[0_1px_0_rgba(22,20,15,0.04),0_18px_40px_-28px_rgba(22,20,15,0.35)] dark:shadow-none;
+  }
+  /* a card that lifts slightly on hover */
+  .lift {
+    @apply transition-[transform,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-ink/30;
   }
   .section-title {
     @apply font-display text-[clamp(2.4rem,6vw,4.6rem)] font-extrabold leading-[0.95] tracking-[-0.035em];
   }
+  .sub-title {
+    @apply font-display text-[clamp(2rem,4vw,3rem)] font-extrabold leading-[0.98] tracking-[-0.03em];
+  }
+  .accent {
+    @apply font-serif font-normal italic tracking-[-0.02em] text-flood;
+  }
+}
+
+/* short colour fade while switching theme (added and removed by the toggle) */
+.theme-fade,
+.theme-fade * {
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease,
+    fill 0.3s ease,
+    stroke 0.3s ease !important;
+}
+
+/* mobile menu */
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.menu-in {
+  animation: menu-in 0.22s ease-out both;
 }
 
 /* scroll reveal */

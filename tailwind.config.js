@@ -1,16 +1,25 @@
 /** @type {import('tailwindcss').Config} */
+
+// Colours come from CSS variables (see index.css) so one class works in both
+// the light and the dark theme. Values are "R G B" so opacity modifiers work.
+const v = (name) => `rgb(var(--${name}) / <alpha-value>)`;
+
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        paper: '#F3EFE6',
-        sheet: '#FBF9F4',
-        ink: '#16140F',
-        graphite: '#5C584F',
-        rule: '#DCD5C6',
-        flood: '#2340D9',
-        signal: '#E2541B',
+        paper: v('paper'),
+        sheet: v('sheet'),
+        ink: v('ink'),
+        graphite: v('graphite'),
+        rule: v('rule'),
+        flood: v('flood'),
+        signal: v('signal'),
+        ok: v('ok'),
+        'on-accent': v('on-accent'),
+        night: v('night'),
       },
       fontFamily: {
         display: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],

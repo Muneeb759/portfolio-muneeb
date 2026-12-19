@@ -46,7 +46,7 @@ export default function CryptoDemo() {
   const change = ((last - prices[0]) / prices[0]) * 100;
 
   const sigClass =
-    signal === 'BUY' ? 'bg-[#22A05A] text-white' : signal === 'SELL' ? 'bg-signal text-white' : 'bg-rule text-ink';
+    signal === 'BUY' ? 'bg-ok text-on-accent' : signal === 'SELL' ? 'bg-signal text-on-accent' : 'bg-rule text-ink';
 
   return (
     <div ref={ref} className="flex h-full flex-col gap-4 p-5">
@@ -60,7 +60,7 @@ export default function CryptoDemo() {
           <div className="font-display text-3xl font-bold tabular-nums tracking-tight">
             ${last.toLocaleString('en-US', { maximumFractionDigits: 0 })}
           </div>
-          <div className={`font-mono text-[12px] ${change >= 0 ? 'text-[#1E8A4E]' : 'text-signal'}`}>
+          <div className={`font-mono text-[12px] ${change >= 0 ? 'text-ok' : 'text-signal'}`}>
             {change >= 0 ? '▲' : '▼'} {Math.abs(change).toFixed(2)}% in window
           </div>
         </div>
@@ -80,17 +80,17 @@ export default function CryptoDemo() {
       >
         <defs>
           <linearGradient id="cg" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0" stopColor="#2340D9" stopOpacity="0.22" />
-            <stop offset="1" stopColor="#2340D9" stopOpacity="0" />
+            <stop offset="0" style={{ stopColor: 'rgb(var(--flood))', stopOpacity: 0.22 }} />
+            <stop offset="1" style={{ stopColor: 'rgb(var(--flood))', stopOpacity: 0 }} />
           </linearGradient>
         </defs>
         {[0.25, 0.5, 0.75].map((f) => (
-          <line key={f} x1="0" x2={W} y1={H * f} y2={H * f} stroke="#DCD5C6" strokeDasharray="3 5" />
+          <line key={f} x1="0" x2={W} y1={H * f} y2={H * f} className="stroke-rule" strokeDasharray="3 5" />
         ))}
         <path d={area} fill="url(#cg)" />
-        <path d={line} fill="none" stroke="#2340D9" strokeWidth="2" vectorEffect="non-scaling-stroke" />
-        <line x1="0" x2={W} y1={y(slow)} y2={y(slow)} stroke="#E2541B" strokeDasharray="6 4" vectorEffect="non-scaling-stroke" />
-        <circle cx={x(N - 1)} cy={y(last)} r="4" fill="#2340D9" />
+        <path d={line} fill="none" className="stroke-flood" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+        <line x1="0" x2={W} y1={y(slow)} y2={y(slow)} className="stroke-signal" strokeDasharray="6 4" vectorEffect="non-scaling-stroke" />
+        <circle cx={x(N - 1)} cy={y(last)} r="4" className="fill-flood" />
       </svg>
 
       <div className="flex gap-5 font-mono text-[11px] text-graphite">
@@ -101,7 +101,7 @@ export default function CryptoDemo() {
           <span className="h-0 w-4 border-t border-dashed border-signal" /> 25-tick mean
         </span>
       </div>
-      <p className="font-mono text-[10.5px] leading-snug text-graphite/80">
+      <p className="font-mono text-[10.5px] leading-snug text-graphite">
         Illustration with random data. The real app ingests live APIs and lets PyCaret pick the classifier.
       </p>
     </div>

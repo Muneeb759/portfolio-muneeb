@@ -8,19 +8,87 @@
       name="description"
       content="Muhammad Muneeb builds computer-vision systems, geospatial ML pipelines and secure LLM apps. Software Developer at gulfHR, CS graduate from Dawood University, Karachi."
     />
+    <meta name="author" content="Muhammad Muneeb" />
+    <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#F3EFE6" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href="https://m-muneeb.netlify.app/" />
 
-    <meta property="og:type" content="website" />
+    <!-- Set the theme before the page paints, so there is no flash of the wrong colours. -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (dark) document.documentElement.classList.add('dark');
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#11110F' : '#F3EFE6');
+        } catch (e) {}
+      })();
+    </script>
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Muhammad Muneeb" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:url" content="https://m-muneeb.netlify.app/" />
     <meta property="og:title" content="Muhammad Muneeb — Software Developer & ML Engineer" />
     <meta
       property="og:description"
-      content="Computer vision, geospatial ML and secure LLM apps. Field notes from the systems I've built."
+      content="Computer vision, geospatial ML and secure LLM apps. Projects, experience and research from a Software Developer at gulfHR."
     />
     <meta property="og:image" content="https://m-muneeb.netlify.app/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Muhammad Muneeb — Software Developer & ML Engineer" />
+    <meta property="profile:first_name" content="Muhammad" />
+    <meta property="profile:last_name" content="Muneeb" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Muhammad Muneeb — Software Developer & ML Engineer" />
+    <meta
+      name="twitter:description"
+      content="Computer vision, geospatial ML and secure LLM apps. Projects, experience and research."
+    />
+    <meta name="twitter:image" content="https://m-muneeb.netlify.app/og.jpg" />
+    <meta name="twitter:image:alt" content="Muhammad Muneeb — Software Developer & ML Engineer" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://m-muneeb.netlify.app/#website",
+            "url": "https://m-muneeb.netlify.app/",
+            "name": "Muhammad Muneeb",
+            "inLanguage": "en"
+          },
+          {
+            "@type": "Person",
+            "@id": "https://m-muneeb.netlify.app/#person",
+            "name": "Muhammad Muneeb",
+            "url": "https://m-muneeb.netlify.app/",
+            "image": "https://m-muneeb.netlify.app/og.jpg",
+            "jobTitle": "Software Developer",
+            "worksFor": { "@type": "Organization", "name": "gulfHR" },
+            "alumniOf": { "@type": "CollegeOrUniversity", "name": "Dawood University of Engineering & Technology" },
+            "address": { "@type": "PostalAddress", "addressLocality": "Karachi", "addressCountry": "PK" },
+            "knowsAbout": [
+              "Computer vision",
+              "Machine learning",
+              "Geospatial analysis",
+              "Large language model applications",
+              "SQL Server",
+              "FastAPI",
+              "React"
+            ],
+            "sameAs": [
+              "https://github.com/Muneeb759",
+              "https://www.linkedin.com/in/muhammad-muneeb19/",
+              "https://www.credly.com/users/m.muneeb"
+            ]
+          }
+        ]
+      }
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

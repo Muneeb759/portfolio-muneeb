@@ -51,10 +51,11 @@ export default function FloodDemo() {
   });
   const counts = [0, 1, 2].map((l) => levels.filter((x) => x === l).length);
 
+  // theme colours (index.css), so the grid reads in light and dark mode
   const colour = (r: number) => {
-    if (r > 0.55) return `rgba(226,84,27,${0.55 + r * 0.45})`;
+    if (r > 0.55) return `rgb(var(--signal) / ${0.55 + r * 0.45})`;
     if (r > 0.25) return `rgba(242,167,66,${0.5 + r * 0.6})`;
-    return `rgba(35,64,217,${0.08 + r * 0.6})`;
+    return `rgb(var(--flood) / ${0.1 + r * 0.6})`;
   };
 
   return (
@@ -99,7 +100,7 @@ export default function FloodDemo() {
               setPlaying(false);
               setRain(+e.target.value);
             }}
-            className="w-full accent-[#2340D9]"
+            className="w-full accent-flood"
           />
         </label>
       </div>
@@ -116,7 +117,7 @@ export default function FloodDemo() {
           </div>
         ))}
       </div>
-      <p className="font-mono text-[10.5px] leading-snug text-graphite/80">
+      <p className="font-mono text-[10.5px] leading-snug text-graphite">
         Illustration. Drag the rainfall; the real model scores each cell from IMERG, DEM and SAR features.
       </p>
     </div>

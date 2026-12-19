@@ -69,3 +69,59 @@ export function useClock(timeZone: string) {
   }, []);
   return time;
 }
+
+/** A theme colour from the CSS variables in index.css, for canvas drawing. */
+export function themeColor(name: string, alpha = 1) {
+  const v = getComputedStyle(document.documentElement).getPropertyValue(`--${name}`).trim();
+  return `rgb(${v} / ${alpha})`;
+}
+
+const isDark = () => document.documentElement.classList.contains('dark');
+
+function applyTheme(dark: boolean) {
+  const root = document.documentElement;
+  if (!prefersReducedMotion()) {
+    root.classList.add('theme-fade');
+    window.setTimeout(() => root.classList.remove('theme-fade'), 320);
+  }
+  root.classList.toggle('dark', dark);
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#11110F' : '#F3EFE6');
+}
+
+/**
+ * Light / dark theme. Starts from the class set by the script in index.html.
+ * Follows the device setting until the visitor picks a theme; their pick is saved.
+ */
+export function useTheme() {
+  const [dark, setDark] = useState(isDark);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const onChange = (e: MediaQueryListEvent) => {
+      let saved: string | null = null;
+      try {
+        saved = localStorage.getItem('theme');
+      } catch {
+        /* storage blocked: just follow the device */
+      }
+      if (saved) return;
+      applyTheme(e.matches);
+      setDark(e.matches);
+    };
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  const toggle = () => {
+    const next = !dark;
+    applyTheme(next);
+    setDark(next);
+    try {
+      localStorage.setItem('theme', next ? 'dark' : 'light');
+    } catch {
+      /* storage blocked: theme still changes for this visit */
+    }
+  };
+
+  return [dark, toggle] as const;
+}
