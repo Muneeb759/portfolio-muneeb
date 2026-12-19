@@ -71,10 +71,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     // the theme script sets the html class before React loads, so the class differs from the server HTML on purpose
     <html lang="en" data-scroll-behavior="smooth" className={`${geist.variable} ${geistMono.variable}`} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
       <body>
+        {/* First thing in <body>: picks light or dark before anything is drawn. It lives here, not in a
+            hand-written <head>, because Netlify adds a comment to <head> and React would then reject the page. */}
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <TransitionProvider>
           <a
             href="#main"
