@@ -7,7 +7,7 @@ import { prefersReducedMotion, useMedia } from '@/lib/hooks';
 import { useTheme } from '@/lib/theme';
 import MaskText from '../MaskText';
 
-const cards = snapshots.flatMap((s) => s.images.map((src, n) => ({ src, project: s.project, bg: s.bg, bgDark: s.bgDark, n, of: s.images.length })));
+const cards = snapshots.flatMap((s) => s.images.map((img) => ({ ...img, project: s.project, bg: s.bg, bgDark: s.bgDark })));
 const tilt = [-2.2, 1.6, -1.2, 2.4, -1.8, 1.1, -2.6];
 
 /** A wooden peg holding the photo on the line. */
@@ -27,10 +27,13 @@ function Card({ c, i }: { c: (typeof cards)[number]; i: number }) {
         <Peg />
         <div className="w-[min(78vw,460px)] bg-[#fbfaf6] p-3 pb-12 shadow-[0_25px_40px_-20px_rgba(0,0,0,0.45)]">
           <div className="relative aspect-[16/10] overflow-hidden bg-[#ddd]">
-            <Image src={c.src} alt={`${c.project} screenshot${c.of > 1 ? ` ${c.n + 1}` : ''}`} fill sizes="460px" className="object-cover object-top" />
+            <Image src={c.src} alt={c.alt} fill sizes="460px" className="object-cover object-top" />
           </div>
           <figcaption className="absolute bottom-3 left-4 right-4 flex justify-between font-mono text-[12px] text-coal/60">
-            <span>{c.project}</span>
+            <span>
+              {c.project}
+              {c.concept && ' · concept art'}
+            </span>
             <span>
               {String(i + 1).padStart(2, '0')}/{String(cards.length).padStart(2, '0')}
             </span>
@@ -106,10 +109,10 @@ export default function Clothesline() {
           <div className="page flex flex-wrap items-end justify-between gap-6">
             <div>
               <p className="tag text-muted">From the workbench</p>
-              <MaskText as="h2" id="line-title" className="display mt-4 text-[clamp(2.2rem,5.5vw,4.4rem)]" lines={['Screenshots,', 'pegged up to dry.']} />
+              <MaskText as="h2" id="line-title" className="display mt-4 text-[clamp(2.2rem,5.5vw,4.4rem)]" lines={['Work in pictures,', 'pegged up to dry.']} />
             </div>
             <p className="max-w-[22rem] text-[15px] text-muted">
-              Real screens from the things I’ve built.{' '}
+              Screens, maps and charts from my projects. Concept art is marked.{' '}
               <span className="hidden md:inline">Keep scrolling to move along the line.</span>
               <span className="md:hidden">Swipe to move along the line.</span>
             </p>
@@ -124,7 +127,7 @@ export default function Clothesline() {
                 wide ? '' : 'snap-x snap-mandatory overflow-x-auto pb-6 [scrollbar-width:none]'
               }`}
               tabIndex={wide ? undefined : 0}
-              aria-label="Project screenshots"
+              aria-label="Project pictures"
             >
               {cards.map((c, i) => (
                 <div key={c.src} className="snap-center">

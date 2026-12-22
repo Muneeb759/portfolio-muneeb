@@ -2,7 +2,7 @@
 
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
-import type { Mockup as M } from '@/lib/data';
+import { contributions, type Mockup as M } from '@/lib/data';
 
 // The demos draw random data, so they only render in the browser (no server HTML to mismatch).
 const loading = () => <div className="h-full w-full animate-pulse bg-white/[0.03]" />;
@@ -118,6 +118,26 @@ function Papers() {
   );
 }
 
+function Contributions() {
+  return (
+    <div className="flex min-h-[400px] flex-col justify-center gap-5 bg-[#161616] px-6 py-8">
+      {contributions.map((c) => (
+        <div key={c.href} className="rounded-lg bg-[#fbfaf6] p-5 text-coal shadow-xl">
+          <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-coal/60">Pull request · {c.project}</p>
+          <p className="mt-2 text-[15px] font-bold leading-snug">{c.title}</p>
+          <span
+            className={`mt-3 inline-flex rounded-full px-2.5 py-1 text-[11px] font-semibold ${
+              c.status === 'Merged' ? 'bg-[#6d28d9]/10 text-[#5b21b6]' : 'bg-[#16a34a]/10 text-[#166534]'
+            }`}
+          >
+            {c.status}
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function Mockup({ m, name }: { m: M; name: string }) {
   switch (m.kind) {
     case 'demo': {
@@ -132,7 +152,7 @@ export default function Mockup({ m, name }: { m: M; name: string }) {
     }
     case 'image':
       return (
-        <Frame url={m.url}>
+        <Frame url={m.url} label={m.concept ? 'Concept art' : undefined}>
           <div className="relative aspect-[16/10] bg-[#1d1d1d]">
             <Image src={m.src} alt={m.alt} fill sizes="(min-width: 1024px) 600px, 100vw" className="object-cover object-top" />
           </div>
@@ -154,6 +174,12 @@ export default function Mockup({ m, name }: { m: M; name: string }) {
       return (
         <Frame url={`${name.toLowerCase()} · publications`}>
           <Papers />
+        </Frame>
+      );
+    case 'contributions':
+      return (
+        <Frame url="github.com · pull requests">
+          <Contributions />
         </Frame>
       );
   }

@@ -60,7 +60,7 @@ export const doors: Door[] = [
     color: '#2a3d2e',
     title: 'AI/ML Research',
     tagline: 'Flood-risk ML, peer reviewed',
-    points: ['Rainfall, terrain and satellite radar data', 'LightGBM, chosen with AutoML', '82.7% F1 and 89.2% ROC AUC', 'Checked against UNOSAT flood maps', 'Two papers accepted in 2026'],
+    points: ['Rainfall, terrain and satellite radar data', 'LightGBM, chosen with AutoML', '82.7% F1 on heavy-rain days', 'Checked against UNOSAT flood maps', 'Two papers accepted in 2026'],
   },
   {
     key: 'open-source',
@@ -74,10 +74,11 @@ export const doors: Door[] = [
 
 export type Mockup =
   | { kind: 'demo'; demo: 'flood' | 'traffic' | 'crypto' | 'flower'; url: string }
-  | { kind: 'image'; src: string; alt: string; url: string }
+  | { kind: 'image'; src: string; alt: string; url: string; concept?: boolean }
   | { kind: 'chat' }
   | { kind: 'invoice' }
-  | { kind: 'papers' };
+  | { kind: 'papers' }
+  | { kind: 'contributions' };
 
 export type Project = {
   id: string;
@@ -88,16 +89,40 @@ export type Project = {
   tags: string[];
   bullets: { text: string; href?: string }[];
   mockup: Mockup;
+  /** slug of the project's own page (see caseStudies.ts) */
+  page?: string;
 };
 
-export const galleries: Record<DoorKey, { title: string; subtitle: string; projects: Project[] }> = {
+/** Changes merged into, or sent to, projects run by other people. Update `status` when a review ends. */
+export const contributions = [
+  {
+    project: 'Folium',
+    title: 'Remove leftover console.log from TimestampedGeoJson',
+    href: 'https://github.com/python-visualization/folium/pull/2443',
+    status: 'Merged',
+  },
+  {
+    project: 'rioxarray',
+    title: 'Close the correct files when a file is opened as multiple datasets',
+    href: 'https://github.com/vylor/rioxarray/pull/986',
+    status: 'In review',
+  },
+];
+
+/** `seo` is what search results show: a specific title and a description of up to about 155 characters. */
+export const galleries: Record<DoorKey, { title: string; subtitle: string; seo: { title: string; description: string }; projects: Project[] }> = {
   'web-development': {
     title: 'Web Development',
     subtitle:
       'Full-stack products on FastAPI, React and SQL Server: a school management SaaS I built on my own, and production features used by real HR and finance teams.',
+    seo: {
+      title: 'FastAPI & React Web Development',
+      description: 'Full-stack web projects by Muhammad Muneeb: a school management SaaS, a secure HR chatbot, a crypto data platform and SAP Business One portals.',
+    },
     projects: [
       {
         id: 'qora',
+        page: 'qora-school-management-system',
         category: 'SaaS product · built solo',
         name: 'QORA',
         type: 'Full-stack · FastAPI · React · SQL Server',
@@ -111,7 +136,7 @@ export const galleries: Record<DoorKey, { title: string; subtitle: string; proje
           { text: '15-minute sliding sessions in HTTP-only cookies, CSRF protection, login lockout, audit trail' },
           { text: 'Private code — demo on request' },
         ],
-        mockup: { kind: 'image', src: '/img/qora-landing.webp', alt: 'QORA landing page', url: 'qora · school management' },
+        mockup: { kind: 'image', src: '/img/qora-landing.webp', alt: 'QORA school management system landing page with a school dashboard', url: 'qora · school management' },
       },
       {
         id: 'hr-chatbot',
@@ -129,6 +154,7 @@ export const galleries: Record<DoorKey, { title: string; subtitle: string; proje
       },
       {
         id: 'crypto',
+        page: 'real-time-crypto-analytics',
         category: 'Data platform',
         name: 'Crypto Analytics',
         type: 'ETL · FastAPI · Next.js · T-SQL',
@@ -158,9 +184,14 @@ export const galleries: Record<DoorKey, { title: string; subtitle: string; proje
     title: 'Computer Vision',
     subtitle:
       'Models that look at video and images and turn them into numbers: vehicles tracked across frames, plates read in real time, flowers named from a photo.',
+    seo: {
+      title: 'Computer Vision: YOLO & OCR',
+      description: 'Computer vision projects by Muhammad Muneeb: vehicle tracking with YOLOv8 and ByteTrack, number plate reading, and a 17-species flower classifier.',
+    },
     projects: [
       {
         id: 'traffic',
+        page: 'smart-city-traffic-monitor',
         category: 'Real-time vision system',
         name: 'Smart City Traffic Monitor',
         type: 'YOLOv8 · ByteTrack · OCR · FastAPI',
@@ -175,11 +206,12 @@ export const galleries: Record<DoorKey, { title: string; subtitle: string; proje
       },
       {
         id: 'flower',
+        page: 'flower-classification',
         category: 'Deep learning',
         name: 'Flower Species Classifier',
         type: 'TensorFlow · Xception · CNN',
         description:
-          'A 17-class image classifier. I started with a hand-built CNN to measure the baseline, then moved to Xception transfer learning with augmentation, dropout and early stopping, reaching about 94% test accuracy.',
+          'A 17-class image classifier. I started with a hand-built CNN to measure the baseline, then moved to Xception transfer learning with augmentation, dropout and early stopping. It reached 85% on 136 validation images and 94% on a small 34-image test set.',
         tags: ['TensorFlow/Keras', 'Xception', 'CNN', 'Python'],
         bullets: [
           { text: 'Read the code on GitHub', href: 'https://github.com/Muneeb759/Flower-Classification-with-17-class-identification' },
@@ -192,14 +224,19 @@ export const galleries: Record<DoorKey, { title: string; subtitle: string; proje
     title: 'AI/ML Research',
     subtitle:
       'Geospatial machine learning for flood risk in Sindh — research that went through peer review and was accepted at two venues in 2026.',
+    seo: {
+      title: 'Flood Risk ML Research',
+      description: 'Geospatial machine learning research on urban flood risk in Sindh, Pakistan, by Muhammad Muneeb and Serena Khan. Two papers accepted in 2026.',
+    },
     projects: [
       {
         id: 'floodsight',
+        page: 'floodsight',
         category: 'Final-year project · 2 papers',
         name: 'FloodSight',
         type: 'Geospatial ML · LightGBM · Python',
         description:
-          'Predicts urban flood risk for 98 grid cells across 14 cities by combining NASA IMERG rainfall, Copernicus DEM terrain and Sentinel-1 satellite radar. 82.7% F1 and 89.2% ROC AUC, validated against UNOSAT flood extents. Built with Serena Khan.',
+          'Scores urban flood risk for 98 grid cells across 14 cities from NASA IMERG rainfall and Copernicus DEM terrain, with Sentinel-1 radar for mapping flood extent. 82.7% F1 and 89.2% ROC AUC on heavy-rain days in 2022, then checked against UNOSAT flood maps. Built with Serena Khan.',
         tags: ['Python', 'LightGBM', 'PyCaret', 'Sentinel-1 SAR', 'Copernicus DEM', 'NASA IMERG', 'Folium'],
         bullets: [
           { text: 'Features engineered from 36,000+ daily records; SMOTE and 5-fold stratified cross-validation' },
@@ -225,10 +262,26 @@ export const galleries: Record<DoorKey, { title: string; subtitle: string; proje
   },
   'open-source': {
     title: 'Open Source',
-    subtitle: 'Public code you can read, run and fork — every repository behind the projects on this site.',
+    subtitle: 'Public code you can read, run and fork, plus fixes I have sent to projects run by other people.',
+    seo: {
+      title: 'Open Source Python & AI Code',
+      description: 'Open source work by Muhammad Muneeb: fixes for Folium and rioxarray, plus public Python, AI and web projects on GitHub.',
+    },
     projects: [
       {
+        id: 'contributions',
+        category: 'Pull requests',
+        name: 'Fixes for other projects',
+        type: 'Python · Folium · rioxarray',
+        description:
+          'Small fixes to libraries that geospatial Python projects depend on. In Folium I removed a debug line that filled the browser console during map animations. In rioxarray I fixed a bug that left files open when one raster loads as several datasets.',
+        tags: ['Python', 'Folium', 'rioxarray', 'pytest'],
+        bullets: contributions.map((c) => ({ text: `${c.project}: ${c.title} (${c.status.toLowerCase()})`, href: c.href })),
+        mockup: { kind: 'contributions' },
+      },
+      {
         id: 'oss-floodsight',
+        page: 'floodsight',
         category: 'Public repository',
         name: 'FloodSight',
         type: 'Python · Jupyter',
@@ -236,10 +289,11 @@ export const galleries: Record<DoorKey, { title: string; subtitle: string; proje
           'The full flood-risk pipeline: feature engineering from rainfall, terrain and radar data, model training and the Folium risk dashboard.',
         tags: ['Python', 'LightGBM', 'Geospatial'],
         bullets: [{ text: 'github.com/Muneeb759/FloodSight', href: 'https://github.com/Muneeb759/FloodSight' }],
-        mockup: { kind: 'image', src: '/img/floodsight_dashboard.webp', alt: 'FloodSight risk dashboard', url: 'github.com/Muneeb759/FloodSight' },
+        mockup: { kind: 'image', src: '/img/floodsight-terrain-map.webp', alt: 'FloodSight maps of mean elevation and elevation spread for 98 urban grid cells in Sindh', url: 'github.com/Muneeb759/FloodSight' },
       },
       {
         id: 'oss-traffic',
+        page: 'smart-city-traffic-monitor',
         category: 'Public repository',
         name: 'E-Ticket System (YOLO)',
         type: 'Python · FastAPI · React',
@@ -248,10 +302,11 @@ export const galleries: Record<DoorKey, { title: string; subtitle: string; proje
         bullets: [
           { text: 'github.com/Muneeb759/E-Ticket-System-using-YOLO', href: 'https://github.com/Muneeb759/E-Ticket-System-using-YOLO' },
         ],
-        mockup: { kind: 'image', src: '/img/traffic_monitor.webp', alt: 'Traffic monitor dashboard', url: 'github.com/Muneeb759/E-Ticket-System-using-YOLO' },
+        mockup: { kind: 'image', src: '/img/traffic_monitor.webp', alt: 'Concept art of a traffic monitoring dashboard', url: 'github.com/Muneeb759/E-Ticket-System-using-YOLO', concept: true },
       },
       {
         id: 'oss-crypto',
+        page: 'real-time-crypto-analytics',
         category: 'Public repository',
         name: 'Real-Time Crypto Analytics',
         type: 'Python · T-SQL · Next.js',
@@ -260,10 +315,11 @@ export const galleries: Record<DoorKey, { title: string; subtitle: string; proje
         bullets: [
           { text: 'github.com/Muneeb759/Real-Time-Crypto-Analytics', href: 'https://github.com/Muneeb759/Real-Time-Crypto-Analytics' },
         ],
-        mockup: { kind: 'image', src: '/img/crypto_analytics.webp', alt: 'Crypto analytics dashboard', url: 'github.com/Muneeb759/Real-Time-Crypto-Analytics' },
+        mockup: { kind: 'image', src: '/img/crypto_analytics.webp', alt: 'Concept art of a crypto analytics dashboard', url: 'github.com/Muneeb759/Real-Time-Crypto-Analytics', concept: true },
       },
       {
         id: 'oss-flower',
+        page: 'flower-classification',
         category: 'Public repository',
         name: 'Flower Classification',
         type: 'Python · TensorFlow',
@@ -275,7 +331,7 @@ export const galleries: Record<DoorKey, { title: string; subtitle: string; proje
             href: 'https://github.com/Muneeb759/Flower-Classification-with-17-class-identification',
           },
         ],
-        mockup: { kind: 'image', src: '/img/flower_classification.webp', alt: 'Flower classifier output', url: 'github.com/Muneeb759/Flower-Classification…' },
+        mockup: { kind: 'image', src: '/img/flower-classifier-training-curves.webp', alt: 'Accuracy and loss curves for the Xception flower classifier', url: 'github.com/Muneeb759/Flower-Classification…' },
       },
       {
         id: 'oss-portfolio',
@@ -293,13 +349,45 @@ export const galleries: Record<DoorKey, { title: string; subtitle: string; proje
   },
 };
 
-/** Clothesline gallery on the home page: real screenshots, one colour per project. */
-export const snapshots = [
-  { project: 'QORA', bg: '#e8e0d8', bgDark: '#2a2520', images: ['/img/qora-landing.webp', '/img/qora-login.webp'] },
-  { project: 'FloodSight', bg: '#d9e2dc', bgDark: '#1d2923', images: ['/img/floodsight_dashboard.webp'] },
-  { project: 'Traffic Monitor', bg: '#e8d5d0', bgDark: '#2d2120', images: ['/img/traffic_monitor.webp'] },
-  { project: 'Crypto Analytics', bg: '#d8dde8', bgDark: '#1e2230', images: ['/img/crypto_analytics.webp'] },
-  { project: 'Flower Classifier', bg: '#e6e2cf', bgDark: '#29271a', images: ['/img/flower_classification.webp'] },
+/**
+ * Clothesline gallery on the home page, one colour per project. Mark anything that is not a real
+ * screenshot or a real project figure with `concept: true`, so the caption says so.
+ */
+type Snapshot = { project: string; bg: string; bgDark: string; images: { src: string; alt: string; concept?: boolean }[] };
+export const snapshots: Snapshot[] = [
+  {
+    project: 'QORA',
+    bg: '#e8e0d8',
+    bgDark: '#2a2520',
+    images: [
+      { src: '/img/qora-landing.webp', alt: 'QORA school management system landing page' },
+      { src: '/img/qora-login.webp', alt: 'QORA login page' },
+    ],
+  },
+  {
+    project: 'FloodSight',
+    bg: '#d9e2dc',
+    bgDark: '#1d2923',
+    images: [{ src: '/img/floodsight-terrain-map.webp', alt: 'FloodSight terrain maps of urban grid cells in Sindh' }],
+  },
+  {
+    project: 'Traffic Monitor',
+    bg: '#e8d5d0',
+    bgDark: '#2d2120',
+    images: [{ src: '/img/traffic_monitor.webp', alt: 'Concept art of a traffic monitoring dashboard', concept: true }],
+  },
+  {
+    project: 'Crypto Analytics',
+    bg: '#d8dde8',
+    bgDark: '#1e2230',
+    images: [{ src: '/img/crypto_analytics.webp', alt: 'Concept art of a crypto analytics dashboard', concept: true }],
+  },
+  {
+    project: 'Flower Classifier',
+    bg: '#e6e2cf',
+    bgDark: '#29271a',
+    images: [{ src: '/img/flower-classifier-training-curves.webp', alt: 'Training curves of the Xception flower classifier' }],
+  },
 ];
 
 /** My Story, newest first (scrolling down goes back in time). */

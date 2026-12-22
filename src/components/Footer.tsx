@@ -2,6 +2,7 @@
 
 import { TLink } from '@/lib/transition';
 import { profile } from '@/lib/data';
+import { caseStudyPath, projectLinks } from '@/lib/paths';
 import { LocalTime } from './Nav';
 
 const work = [
@@ -10,6 +11,7 @@ const work = [
   ['AI/ML Research', '/ai-ml-research/'],
   ['Open Source', '/open-source/'],
 ];
+const projects = projectLinks.map((p) => [p.name, caseStudyPath(p.slug)]);
 const navigate = [
   ['Home', '/'],
   ['All work', '/work/'],
@@ -21,7 +23,7 @@ export default function Footer() {
   return (
     <footer className="bg-coal text-white">
       <div className="page border-t border-white/10 pb-10 pt-16">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_0.8fr_1.1fr]">
           <div>
             <p className="text-2xl font-extrabold tracking-tight">
               Muneeb<span className="text-brass">.</span>
@@ -45,6 +47,18 @@ export default function Footer() {
             <h2 className="tag mb-4 text-white/55">Work</h2>
             <ul className="space-y-2 text-[15px]">
               {work.map(([l, h]) => (
+                <li key={h}>
+                  <TLink href={h} className="text-white/75 hover:text-white">
+                    {l}
+                  </TLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <nav aria-label="Projects">
+            <h2 className="tag mb-4 text-white/55">Projects</h2>
+            <ul className="space-y-2 text-[15px]">
+              {projects.map(([l, h]) => (
                 <li key={h}>
                   <TLink href={h} className="text-white/75 hover:text-white">
                     {l}

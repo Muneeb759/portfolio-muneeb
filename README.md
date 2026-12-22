@@ -1,6 +1,6 @@
 # Portfolio — Muhammad Muneeb
 
-Source code for my personal portfolio. You pick a door to enter each area of my work. Every project has a real screenshot or a small live simulation.
+Source code for my personal portfolio. You pick a door to enter each area of my work. Projects are shown with real screens and figures, small live simulations, or concept art that is labelled as such.
 
 ![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white) ![GSAP](https://img.shields.io/badge/GSAP-0AE448?style=flat-square&logo=greensock&logoColor=black) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-0F172A?style=flat-square&logo=tailwindcss&logoColor=38BDF8) ![License: MIT](https://img.shields.io/badge/License-MIT-7F5AF0?style=flat-square)
 
@@ -18,7 +18,7 @@ Design and motion inspired by [therishithakor.com](https://therishithakor.com/).
   - Click it and the door opens fully, its light comes on, and you walk in until the doorway fills the screen. Two screens with the room's name then slide apart to reveal the page.
   - Going from one room to another: the screens close, you back out through the door into a hallway, it shuts, and you walk along to the next door.
 - **Clothesline**
-  - Project screenshots pegged to a line.
+  - Project pictures pegged to a line.
   - On wide screens the section stays in place while scrolling moves the line sideways, and the background changes colour for each project.
 - **Gallery pages**
   - Masked title reveal, and project cards that stack as you scroll (each stops near the top and the next slides over it).
@@ -27,6 +27,7 @@ Design and motion inspired by [therishithakor.com](https://therishithakor.com/).
 - **My Story:** a timeline that stays in place while you scroll.
   - A green dot slides down the line.
   - The big year fades to the next one, with sonar rings behind it.
+- **Project pages:** each main project has its own page at `/work/<name>/` with how it works, results and limits.
 - **Hire me:** a five-question brief that slides between steps, with a gentle stop for budgets under $500. It is sent through EmailJS.
 - **Everywhere**
   - Light and dark mode. The pull cord on the right edge is the light switch: click or drag the bead down. The choice is remembered, and the first visit follows the device setting.
@@ -36,24 +37,27 @@ Design and motion inspired by [therishithakor.com](https://therishithakor.com/).
   - Static export (no server needed).
   - Keyboard and screen-reader friendly, with colour contrast checked with axe.
   - Respects `prefers-reduced-motion`.
-  - SEO metadata, a sitemap, `robots.txt` and schema.org Person data.
+  - A title, description and preview image for every page, a sitemap, `robots.txt` and schema.org data (person, projects, papers, breadcrumbs).
 
 ## Project structure
 
 ```
 src/
-  app/                  pages: home, [gallery] (4 doors), work, my-story, contact, 404, sitemap, robots
+  app/                  pages: home, [gallery] (4 doors), work, work/[slug] (projects), my-story, contact, 404, sitemap, robots
   components/           Nav, Rope, Footer, HireModal, CTA, MaskText, Story, ContactForm
   components/home/      Hero, AbilityCard, Doors, Clothesline, HomeShell
   components/gallery/   Gallery, Mockup
   components/demos/     FloodDemo, TrafficDemo, CryptoDemo, FlowerDemo
-  lib/data.ts           all text and project content
+  lib/data.ts           text and project content
+  lib/caseStudies.ts    text for the project pages
+  lib/seo.ts            page titles, previews and structured data
   lib/transition.tsx    page transitions and the Hire me state
   lib/hooks.ts          small hooks (in view, on screen, animation frame, local time)
-public/img/             screenshots and portrait (WebP)
+public/img/             screenshots, project figures, concept art and portrait (WebP)
+public/og/              link-preview images for project pages
 ```
 
-To change any text on the site, edit `src/lib/data.ts`.
+To change any text on the site, edit `src/lib/data.ts` or, for project pages, `src/lib/caseStudies.ts`.
 
 ## Run locally
 
