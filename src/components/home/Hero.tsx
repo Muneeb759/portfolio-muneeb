@@ -60,9 +60,9 @@ export default function Hero() {
     <section id="hero" ref={root} className="relative flex min-h-[100svh] items-center overflow-hidden bg-canvas pb-16 pt-28 text-fg">
       <div className="page grid items-center gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
         <div ref={copy}>
-          <p className="enter is-in tag flex items-center gap-2 text-muted">
+          <p className="enter is-in tag flex items-center gap-2 pr-10 text-muted sm:pr-0">
             <span className="live-dot h-2 w-2 rounded-full bg-[#16a34a]" aria-hidden />
-            Software Developer at gulfHR · {profile.city}
+            {profile.name} · Software Developer at gulfHR, {profile.city}
           </p>
           <h1 className="display mt-6 text-[clamp(2.9rem,8.4vw,7.2rem)]">
             <span className="mask is-in">

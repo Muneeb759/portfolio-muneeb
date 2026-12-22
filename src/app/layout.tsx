@@ -2,42 +2,45 @@ import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import { TransitionProvider, Veil } from '@/lib/transition';
-import { SITE, profile } from '@/lib/data';
+import { SITE, portrait, profile } from '@/lib/data';
+import { DEFAULT_IMAGE, DEFAULT_TITLE, abs, personRef } from '@/lib/seo';
 import { themeScript } from '@/lib/theme';
 import Nav from '@/components/Nav';
 import Rope from '@/components/Rope';
 import Footer from '@/components/Footer';
 import HireModal from '@/components/HireModal';
+import JsonLd from '@/components/JsonLd';
 
 const geist = Geist({ subsets: ['latin'], variable: '--font-geist', display: 'swap' });
 const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono', display: 'swap' });
 
 const description =
-  'Muhammad Muneeb builds full-stack products, computer-vision systems and geospatial ML. Software Developer at gulfHR, builder of the QORA school SaaS, with two accepted FloodSight papers.';
+  'Muhammad Muneeb is a software developer and ML engineer in Karachi. He builds web apps with FastAPI, React and SQL Server, and computer vision systems.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: { default: 'Muhammad Muneeb — Software Developer & ML Engineer', template: '%s — Muhammad Muneeb' },
+  title: { default: DEFAULT_TITLE, template: '%s — Muhammad Muneeb' },
   description,
   authors: [{ name: profile.name, url: SITE }],
-  alternates: { canonical: '/' },
-  robots: { index: true, follow: true },
-  icons: { icon: '/favicon.svg' },
+  robots: { index: true, follow: true, 'max-image-preview': 'large' },
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: '48x48' },
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+      { url: '/icon-192.png', type: 'image/png', sizes: '192x192' },
+    ],
+    apple: '/apple-touch-icon.png',
+  },
   openGraph: {
-    type: 'profile',
+    type: 'website',
     siteName: profile.name,
     locale: 'en_US',
-    url: SITE,
-    title: 'Muhammad Muneeb — Software Developer & ML Engineer',
+    url: '/',
+    title: DEFAULT_TITLE,
     description,
-    images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'Muhammad Muneeb — Software Developer & ML Engineer' }],
+    images: [DEFAULT_IMAGE],
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Muhammad Muneeb — Software Developer & ML Engineer',
-    description,
-    images: ['/og.jpg'],
-  },
+  twitter: { card: 'summary_large_image', title: DEFAULT_TITLE, description, images: [DEFAULT_IMAGE.url] },
 };
 
 export const viewport: Viewport = {
@@ -47,25 +50,31 @@ export const viewport: Viewport = {
   ],
 };
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: profile.name, inLanguage: 'en' },
-    {
-      '@type': 'Person',
-      '@id': `${SITE}/#person`,
-      name: profile.name,
-      url: `${SITE}/`,
-      image: `${SITE}/og.jpg`,
-      jobTitle: 'Software Developer',
-      worksFor: { '@type': 'Organization', name: 'gulfHR' },
-      alumniOf: { '@type': 'CollegeOrUniversity', name: 'Dawood University of Engineering & Technology' },
-      address: { '@type': 'PostalAddress', addressLocality: 'Karachi', addressCountry: 'PK' },
-      knowsAbout: ['Full-stack development', 'Machine learning', 'Computer vision', 'Geospatial analysis', 'SQL Server', 'FastAPI', 'React'],
-      sameAs: [profile.github, profile.linkedin, profile.credly],
+// Who the site is about. Other pages point to these two with "@id".
+const siteGraph = [
+  { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: profile.name, inLanguage: 'en', publisher: personRef },
+  {
+    '@type': 'Person',
+    '@id': `${SITE}/#person`,
+    name: profile.name,
+    alternateName: profile.short,
+    description,
+    url: `${SITE}/`,
+    image: abs(portrait),
+    jobTitle: 'Software Developer',
+    worksFor: { '@type': 'Organization', name: 'gulfHR' },
+    alumniOf: { '@type': 'CollegeOrUniversity', name: 'Dawood University of Engineering & Technology' },
+    address: { '@type': 'PostalAddress', addressLocality: 'Karachi', addressRegion: 'Sindh', addressCountry: 'PK' },
+    hasCredential: {
+      '@type': 'EducationalOccupationalCredential',
+      name: 'AWS Certified Solutions Architect – Associate',
+      credentialCategory: 'certification',
+      recognizedBy: { '@type': 'Organization', name: 'Amazon Web Services' },
     },
-  ],
-};
+    knowsAbout: ['Full-stack development', 'Machine learning', 'Computer vision', 'Geospatial analysis', 'SQL Server', 'FastAPI', 'React'],
+    sameAs: [profile.github, profile.linkedin, profile.credly],
+  },
+];
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -91,7 +100,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <HireModal />
           <Veil />
         </TransitionProvider>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <JsonLd graph={siteGraph} />
       </body>
     </html>
   );

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { caseStudyPath } from '@/lib/paths';
 import { doors, galleries, type DoorKey, type Project } from '@/lib/data';
 import { prefersReducedMotion, useInView } from '@/lib/hooks';
 import { TLink } from '@/lib/transition';
@@ -39,6 +40,11 @@ function ProjectCard({ p, i }: { p: Project; i: number }) {
               </li>
             ))}
           </ul>
+          {p.page && (
+            <TLink href={caseStudyPath(p.page)} className="mt-5 inline-block text-[15px] font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">
+              How {p.name} works <span aria-hidden>→</span>
+            </TLink>
+          )}
           <ul className="mt-6 flex flex-wrap gap-2" aria-label="Built with">
             {p.tags.map((t, k) => (
               <li
