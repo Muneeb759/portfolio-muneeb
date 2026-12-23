@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { SITE, profile } from './data';
 
-export const DEFAULT_TITLE = 'Muhammad Muneeb — Software Developer & ML Engineer';
+export const DEFAULT_TITLE = 'Muhammad Muneeb — Software Developer & ML Engineer, Karachi';
 export const DEFAULT_IMAGE = { url: '/og.jpg', width: 1200, height: 630, alt: DEFAULT_TITLE };
 
 /** Full address of a page on this site. */

@@ -4,8 +4,9 @@ import { notFound } from 'next/navigation';
 import CTA from '@/components/CTA';
 import JsonLd from '@/components/JsonLd';
 import MaskText from '@/components/MaskText';
+import { articles } from '@/lib/articles';
 import { caseStudies } from '@/lib/caseStudies';
-import { caseStudyPath } from '@/lib/paths';
+import { articlePath, caseStudyPath } from '@/lib/paths';
 import { abs, breadcrumbs, pageMeta, personRef } from '@/lib/seo';
 import { TLink } from '@/lib/transition';
 
@@ -35,6 +36,7 @@ export default async function CaseStudyPage({ params }: Props) {
   if (!c) notFound();
   const path = caseStudyPath(c.slug);
   const others = caseStudies.filter((o) => o.slug !== c.slug);
+  const related = articles.filter((a) => a.project === c.slug);
 
   return (
     <>
@@ -124,6 +126,15 @@ export default async function CaseStudyPage({ params }: Props) {
                   </ul>
                 )}
               </section>
+            ))}
+            {related.map((a) => (
+              <aside key={a.slug} className="max-w-[38rem] rounded-[14px] border border-fg/10 bg-surface p-6">
+                <p className="tag text-subtle">How I built it</p>
+                <TLink href={articlePath(a.slug)} className="mt-2 block text-[1.15rem] font-semibold hover:text-accent">
+                  {a.h1.join(' ')} <span aria-hidden>→</span>
+                </TLink>
+                <p className="mt-2 text-[14.5px] text-muted">{a.description}</p>
+              </aside>
             ))}
           </div>
           <div className="lg:sticky lg:top-24 lg:self-start">

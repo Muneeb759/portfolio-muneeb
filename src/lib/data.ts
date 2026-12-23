@@ -17,6 +17,10 @@ export const profile = {
   city: 'Karachi',
 };
 
+/** One paragraph with the plain facts, for people and search engines that need to tell one Muhammad Muneeb from another. */
+export const bio =
+  'Muhammad Muneeb is a software developer and machine learning engineer in Karachi, Pakistan. He has built HR and payroll software at gulfHR since October 2025, and holds a BS in Computer Science from Dawood University of Engineering & Technology (2026). He is the co-author, with Serena Khan, of two accepted papers on FloodSight, a flood-risk system for 14 cities in Sindh, and the developer of QORA, a school management system.';
+
 /** Hero notepad: one line per flip. The photo stays the same. */
 export const roles = ['Software Developer', 'ML Engineer', 'SaaS Builder', 'Computer Vision Dev', 'Published Researcher'];
 
@@ -105,7 +109,7 @@ export const contributions = [
     project: 'rioxarray',
     title: 'Close the correct files when a file is opened as multiple datasets',
     href: 'https://github.com/vylor/rioxarray/pull/986',
-    status: 'In review',
+    status: 'Merged',
   },
 ];
 

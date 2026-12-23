@@ -12,6 +12,7 @@ const links = [
   { href: '/web-development/', label: 'Web Development' },
   { href: '/computer-vision/', label: 'Computer Vision' },
   { href: '/ai-ml-research/', label: 'AI/ML Research' },
+  { href: '/writing/', label: 'Writing' },
   { href: '/my-story/', label: 'My Story' },
   { href: '/contact/', label: 'Contact' },
 ];
@@ -87,7 +88,7 @@ export default function Nav() {
               <TLink
                 href={l.href}
                 aria-current={same(pathname, l.href) ? 'page' : undefined}
-                className="rounded-full px-2 py-1 opacity-70 transition-opacity hover:opacity-100 aria-[current=page]:opacity-100"
+                className="whitespace-nowrap rounded-full px-2 py-1 opacity-70 transition-opacity hover:opacity-100 aria-[current=page]:opacity-100"
               >
                 {l.label}
               </TLink>
@@ -96,7 +97,7 @@ export default function Nav() {
         </ul>
 
         <div className="flex items-center gap-3 text-[13px]">
-          <span className="hidden opacity-70 md:inline">
+          <span className="hidden opacity-70 md:inline lg:hidden xl:inline">
             <LocalTime />
           </span>
           <button

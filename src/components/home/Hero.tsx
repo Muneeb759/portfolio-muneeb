@@ -60,15 +60,18 @@ export default function Hero() {
     <section id="hero" ref={root} className="relative flex min-h-[100svh] items-center overflow-hidden bg-canvas pb-16 pt-28 text-fg">
       <div className="page grid items-center gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
         <div ref={copy}>
-          <p className="enter is-in tag flex items-center gap-2 pr-10 text-muted sm:pr-0">
-            <span className="live-dot h-2 w-2 rounded-full bg-[#16a34a]" aria-hidden />
-            {profile.name} · Software Developer at gulfHR, {profile.city}
-          </p>
-          <h1 className="display mt-6 text-[clamp(2.9rem,8.4vw,7.2rem)]">
-            <span className="mask is-in">
+          {/* the name is part of the heading, so the page's main heading says who it is about */}
+          <h1>
+            <span className="enter is-in tag flex items-center gap-2 pr-10 text-muted sm:pr-0">
+              <span className="live-dot h-2 w-2 rounded-full bg-[#16a34a]" aria-hidden />
+              <span>
+                {profile.name} · Software Developer at gulfHR, {profile.city}
+              </span>
+            </span>{' '}
+            <span className="display mask is-in mt-6 text-[clamp(2.9rem,8.4vw,7.2rem)]">
               <span>I build software</span>
-            </span>
-            <span className="mask is-in slow">
+            </span>{' '}
+            <span className="display mask is-in slow text-[clamp(2.9rem,8.4vw,7.2rem)]">
               <span>
                 that <em className="font-extrabold not-italic text-accent">sees</em> and ships.
               </span>

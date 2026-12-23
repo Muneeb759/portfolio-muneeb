@@ -1,6 +1,6 @@
 'use client';
 
-import { createElement, type ReactNode } from 'react';
+import { createElement, Fragment, type ReactNode } from 'react';
 import { useInView } from '@/lib/hooks';
 
 /**
@@ -30,9 +30,13 @@ export default function MaskText({
     as,
     { ref, className, id },
     lines.map((line, i) => (
-      <span key={i} className={`mask ${on ? 'is-in' : ''} ${slow ? 'slow' : ''}`}>
-        <span style={{ animationDelay: `${i * stagger}ms` }}>{line}</span>
-      </span>
+      <Fragment key={i}>
+        {/* a real space, so the lines do not run together as "softwarethat" in search results */}
+        {i > 0 && ' '}
+        <span className={`mask ${on ? 'is-in' : ''} ${slow ? 'slow' : ''}`}>
+          <span style={{ animationDelay: `${i * stagger}ms` }}>{line}</span>
+        </span>
+      </Fragment>
     )),
   );
 }

@@ -15,6 +15,7 @@ const projects = projectLinks.map((p) => [p.name, caseStudyPath(p.slug)]);
 const navigate = [
   ['Home', '/'],
   ['All work', '/work/'],
+  ['Writing', '/writing/'],
   ['My Story', '/my-story/'],
   ['Contact', '/contact/'],
 ];

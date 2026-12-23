@@ -1,4 +1,5 @@
 export const caseStudyPath = (slug: string) => `/work/${slug}/`;
+export const articlePath = (slug: string) => `/writing/${slug}/`;
 
 /** Project pages, for menus. Kept apart from caseStudies.ts so the footer does not load every article's text. */
 export const projectLinks = [

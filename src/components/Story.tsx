@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { story } from '@/lib/data';
+import { bio, story } from '@/lib/data';
 import { useMedia } from '@/lib/hooks';
 import MaskText, { Enter } from './MaskText';
 
@@ -158,6 +158,9 @@ export default function Story() {
         <Enter as="p" className="mt-6 max-w-[38rem] text-[1.08rem] leading-relaxed text-muted" delay={250}>
           Based in Karachi, and happiest when something I built is being used by real people. Here is how I got
           here, starting with now.
+        </Enter>
+        <Enter as="p" className="mt-5 max-w-[38rem] text-[1rem] leading-relaxed text-subtle" delay={300}>
+          {bio}
         </Enter>
       </section>
       {big && motion ? <Pinned /> : <List />}
