@@ -66,12 +66,14 @@ function ProjectCard({ p, i }: { p: Project; i: number }) {
 }
 
 const STACK_TOP = 88; // px below the top of the screen where the first card stops
+const CARD_RADIUS = 24; // corner radius of a card, in px
 const STACK_STEP = 18; // each later card stops a little lower, so the edges of the cards below show
 
 /**
  * Project cards that stack as you scroll: each card stops near the top and the
  * next one slides up over it, while the cards underneath shrink a little and
- * dim. Only on screens tall enough to show a whole card; elsewhere the cards
+ * dim. A card that is taller than the one on top of it is cut off, so no strip
+ * of it shows below. Only on screens tall enough to show a whole card; elsewhere the cards
  * simply follow one another.
  */
 function CardStack({ projects }: { projects: Project[] }) {
@@ -85,9 +87,12 @@ function CardStack({ projects }: { projects: Project[] }) {
       raf = 0;
       const on = mq.matches && !prefersReducedMotion();
       const vh = window.innerHeight;
-      slots.current.forEach((slot, i) => {
+      // Last card first: each card needs to know where the one on top of it ends.
+      let coverBottom = Infinity;
+      for (let i = slots.current.length - 1; i >= 0; i--) {
+        const slot = slots.current[i];
         const card = inner.current[i];
-        if (!slot || !card) return;
+        if (!slot || !card) continue;
         const top = STACK_TOP + i * STACK_STEP;
         const fits = card.offsetHeight + top <= vh - 12;
         slot.style.position = on && fits ? 'sticky' : 'static';
@@ -100,9 +105,16 @@ function CardStack({ projects }: { projects: Project[] }) {
           const nextTop = next.getBoundingClientRect().top;
           p = Math.min(1, Math.max(0, (top + h - nextTop) / Math.max(1, h - STACK_STEP)));
         }
-        card.style.transform = p ? `scale(${1 - 0.06 * p})` : '';
+        const scale = 1 - 0.06 * p;
+        card.style.transform = p ? `scale(${scale})` : '';
         card.style.filter = p ? `brightness(${1 - 0.22 * p})` : '';
-      });
+        const bottom = slot.getBoundingClientRect().top + card.offsetHeight * scale;
+        const extra = p ? bottom - coverBottom : 0;
+        // Cut a little higher than needed, to stay clear of the rounded corners.
+        // The negative sides keep the card's shadow.
+        card.style.clipPath = extra > 0 ? `inset(-80px -80px ${extra / scale + CARD_RADIUS}px)` : '';
+        coverBottom = extra > 0 ? coverBottom : bottom;
+      }
     };
     const schedule = () => {
       if (!raf) raf = requestAnimationFrame(update);
