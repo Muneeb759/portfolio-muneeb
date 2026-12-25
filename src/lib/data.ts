@@ -100,15 +100,39 @@ export type Project = {
 /** Changes merged into, or sent to, projects run by other people. Update `status` when a review ends. */
 export const contributions = [
   {
+    project: 'Docling',
+    title: 'Keep currency codes and units from Excel number formats',
+    href: 'https://github.com/docling-project/docling/pull/6157',
+    status: 'Merged',
+  },
+  {
     project: 'Folium',
-    title: 'Remove leftover console.log from TimestampedGeoJson',
-    href: 'https://github.com/python-visualization/folium/pull/2443',
+    title: 'Show colormap legends only while their layer is visible',
+    href: 'https://github.com/python-visualization/folium/pull/2446',
+    status: 'Merged',
+  },
+  {
+    project: 'Folium',
+    title: 'Support None and pandas.NA values in Choropleth',
+    href: 'https://github.com/python-visualization/folium/pull/2445',
     status: 'Merged',
   },
   {
     project: 'rioxarray',
     title: 'Close the correct files when a file is opened as multiple datasets',
     href: 'https://github.com/vylor/rioxarray/pull/986',
+    status: 'Merged',
+  },
+  {
+    project: 'Folium',
+    title: 'Run Selenium tests on the Python versions in the matrix',
+    href: 'https://github.com/python-visualization/folium/pull/2453',
+    status: 'Merged',
+  },
+  {
+    project: 'Folium',
+    title: 'Remove leftover console.log from TimestampedGeoJson',
+    href: 'https://github.com/python-visualization/folium/pull/2443',
     status: 'Merged',
   },
 ];
@@ -269,17 +293,17 @@ export const galleries: Record<DoorKey, { title: string; subtitle: string; seo: 
     subtitle: 'Public code you can read, run and fork, plus fixes I have sent to projects run by other people.',
     seo: {
       title: 'Open Source Python & AI Code',
-      description: 'Open source work by Muhammad Muneeb: fixes for Folium and rioxarray, plus public Python, AI and web projects on GitHub.',
+      description: 'Open source work by Muhammad Muneeb: fixes for Docling, Folium and rioxarray, plus public Python, AI and web projects on GitHub.',
     },
     projects: [
       {
         id: 'contributions',
         category: 'Pull requests',
         name: 'Fixes for other projects',
-        type: 'Python · Folium · rioxarray',
+        type: 'Python · Docling · Folium · rioxarray',
         description:
-          'Small fixes to libraries that geospatial Python projects depend on. In Folium I removed a debug line that filled the browser console during map animations. In rioxarray I fixed a bug that left files open when one raster loads as several datasets.',
-        tags: ['Python', 'Folium', 'rioxarray', 'pytest'],
+          'Fixes merged into Python libraries for documents and maps. In Docling, Excel cells now keep their currency or unit, so 5,000 AED and 5,000 USD no longer both become 5000. In Folium, map legends now hide with their layer, and Choropleth maps no longer crash on None or pandas.NA values. In rioxarray, I fixed a bug that left files open when one raster loads as several datasets.',
+        tags: ['Python', 'Docling', 'Folium', 'rioxarray', 'pytest'],
         bullets: contributions.map((c) => ({ text: `${c.project}: ${c.title} (${c.status.toLowerCase()})`, href: c.href })),
         mockup: { kind: 'contributions' },
       },

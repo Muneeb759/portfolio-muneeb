@@ -120,13 +120,13 @@ function Papers() {
 
 function Contributions() {
   return (
-    <div className="flex min-h-[400px] flex-col justify-center gap-5 bg-[#161616] px-6 py-8">
+    <div className="grid min-h-[400px] content-center gap-3 bg-[#161616] px-5 py-6 sm:grid-cols-2">
       {contributions.map((c) => (
-        <div key={c.href} className="rounded-lg bg-[#fbfaf6] p-5 text-coal shadow-xl">
+        <div key={c.href} className="flex flex-col items-start gap-2 rounded-lg bg-[#fbfaf6] p-4 text-coal shadow-xl">
           <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-coal/60">Pull request · {c.project}</p>
-          <p className="mt-2 text-[15px] font-bold leading-snug">{c.title}</p>
+          <p className="text-[13px] font-bold leading-snug">{c.title}</p>
           <span
-            className={`mt-3 inline-flex rounded-full px-2.5 py-1 text-[11px] font-semibold ${
+            className={`mt-auto inline-flex rounded-full px-2.5 py-1 text-[11px] font-semibold ${
               c.status === 'Merged' ? 'bg-[#6d28d9]/10 text-[#5b21b6]' : 'bg-[#16a34a]/10 text-[#166534]'
             }`}
           >

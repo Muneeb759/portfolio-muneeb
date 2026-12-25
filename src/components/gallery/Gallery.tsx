@@ -30,7 +30,7 @@ function ProjectCard({ p, i }: { p: Project; i: number }) {
               <li key={b.text} className="flex gap-3">
                 <span className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-brass" aria-hidden />
                 {b.href ? (
-                  <a href={b.href} target="_blank" rel="noreferrer" className="break-all text-fg underline decoration-fg/30 underline-offset-4 hover:decoration-fg sm:break-normal">
+                  <a href={b.href} target="_blank" rel="noreferrer" className="[overflow-wrap:anywhere] text-fg underline decoration-fg/30 underline-offset-4 hover:decoration-fg sm:break-normal">
                     {b.text}
                     <span className="sr-only"> (opens in a new tab)</span> ↗
                   </a>
