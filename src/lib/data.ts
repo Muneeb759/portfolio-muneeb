@@ -123,18 +123,6 @@ export const contributions = [
     href: 'https://github.com/vylor/rioxarray/pull/986',
     status: 'Merged',
   },
-  {
-    project: 'Folium',
-    title: 'Run Selenium tests on the Python versions in the matrix',
-    href: 'https://github.com/python-visualization/folium/pull/2453',
-    status: 'Merged',
-  },
-  {
-    project: 'Folium',
-    title: 'Remove leftover console.log from TimestampedGeoJson',
-    href: 'https://github.com/python-visualization/folium/pull/2443',
-    status: 'Merged',
-  },
 ];
 
 /** `seo` is what search results show: a specific title and a description of up to about 155 characters. */
