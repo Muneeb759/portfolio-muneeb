@@ -100,6 +100,12 @@ export type Project = {
 /** Changes merged into, or sent to, projects run by other people. Update `status` when a review ends. */
 export const contributions = [
   {
+    project: 'Sentence Transformers',
+    title: 'Replace the deprecated warmup_ratio argument in the examples',
+    href: 'https://github.com/huggingface/sentence-transformers/pull/4693',
+    status: 'Merged',
+  },
+  {
     project: 'Docling',
     title: 'Keep currency codes and units from Excel number formats',
     href: 'https://github.com/docling-project/docling/pull/6157',
@@ -281,16 +287,16 @@ export const galleries: Record<DoorKey, { title: string; subtitle: string; seo: 
     subtitle: 'Public code you can read, run and fork, plus fixes I have sent to projects run by other people.',
     seo: {
       title: 'Open Source Python & AI Code',
-      description: 'Open source work by Muhammad Muneeb: fixes for Docling, Folium and rioxarray, plus public Python, AI and web projects on GitHub.',
+      description: 'Open source work by Muhammad Muneeb: fixes for Sentence Transformers, Docling, Folium and rioxarray, plus public Python, AI and web projects on GitHub.',
     },
     projects: [
       {
         id: 'contributions',
         category: 'Pull requests',
         name: 'Fixes for other projects',
-        type: 'Python · Docling · Folium · rioxarray',
+        type: 'Python · Sentence Transformers · Docling · Folium · rioxarray',
         description:
-          'Fixes merged into Python libraries for documents and maps. In Docling, Excel cells now keep their currency or unit, so 5,000 AED and 5,000 USD no longer both become 5000. In Folium, map legends now hide with their layer, and Choropleth maps no longer crash on None or pandas.NA values. In rioxarray, I fixed a bug that left files open when one raster loads as several datasets.',
+          'Fixes merged into Python libraries for AI, documents and maps. In Docling, Excel cells now keep their currency or unit, so 5,000 AED and 5,000 USD no longer both become 5000. In Folium, map legends now hide with their layer, and Choropleth maps no longer crash on None or pandas.NA values. In rioxarray, I fixed a bug that left files open when one raster loads as several datasets.',
         tags: ['Python', 'Docling', 'Folium', 'rioxarray', 'pytest'],
         bullets: contributions.map((c) => ({ text: `${c.project}: ${c.title} (${c.status.toLowerCase()})`, href: c.href })),
         mockup: { kind: 'contributions' },
